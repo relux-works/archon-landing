@@ -1,6 +1,6 @@
 {
   "schema": "axiloom-config-example/v1",
-  "generated_at": "2026-11-27T00:41:36Z",
+  "generated_at": "2026-11-27T17:16:09Z",
   "project_id": "proj_l55wt34i7pombcantpkdyridpy",
   "as_of_seq": 213,
   "stats": {
@@ -8,7 +8,7 @@
     "schemas": 3,
     "rules": 15,
     "reactions": 1,
-    "hooks": 3
+    "hooks": 1
   },
   "config": {
     "dimensions": [
@@ -29,28 +29,6 @@
       }
     ],
     "hooks": [
-      {
-        "mode": "one_shot",
-        "plugin_id": "stream:cto-notify",
-        "predicate_dsl": "inSet(taskboard.state, [\"accepted\", \"done\"])",
-        "scope_id": "dim_gy7dbse5fcpf4le4py33g4ub3i",
-        "scope_kind": "dimension",
-        "target": {
-          "action": "notify_cto"
-        },
-        "trigger_kind": "enters"
-      },
-      {
-        "mode": "one_shot",
-        "plugin_id": "stream:cto-notify",
-        "predicate_dsl": "inSet(taskboard.state, [\"accepted\", \"done\"])",
-        "scope_id": "dim_gy7dbse5fcpf4le4py33g4ub3i",
-        "scope_kind": "dimension",
-        "target": {
-          "action": "notify_cto"
-        },
-        "trigger_kind": "enters"
-      },
       {
         "mode": "one_shot",
         "plugin_id": "stream:cto-notify",
