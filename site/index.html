@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Archon — Multi-Agent Environment Manager, Skill Materializer &amp; Session Sanctuary</title>
+  <meta name="description" content="Isolated agent environments, 3-facet Pantheon runtime harnesses, deterministic skill materialization with 24-check security verification, and Sanctuary supervised session hosting." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="loom-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Archon Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="28" height="28" rx="8" stroke="url(#axGrad)" stroke-width="2" />
+          <path d="M16 6L25 24H7L16 6Z" stroke="url(#axGrad)" stroke-width="2.1" stroke-linejoin="round" />
+          <path d="M11 19H21" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="16" cy="13" r="2.2" fill="#34d399" />
+          <defs>
+            <linearGradient id="axGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38bdf8" />
+              <stop offset="0.55" stop-color="#8b5cf6" />
+              <stop offset="1" stop-color="#34d399" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="brand-name">archon</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#ecosystem">Triad Stack</a>
+        <a href="#live-graph">Live Spec Graph</a>
+        <a href="#live-config">Live Config</a>
+        <a href="#architecture">Security &amp; Profiles</a>
+        <a href="#automation">Sanctuary Host</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="seq-pill" id="header-seq-pill" title="Latest synced Axiloom journal sequence for Archon">
+          <span class="pulse-dot"></span>
+          <span id="header-seq-text">seq ···</span>
+        </span>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/relux-works/archon" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="badge badge-cyan">Sovereign Agent Fleet Stack</span>
+          <span>Archon · Pantheon · Sanctuary · auto-synced from Axiloom</span>
+        </div>
+
+        <h1>
+          Command <span class="grad-text">isolated agent environments</span> with cryptographic rigor.
+        </h1>
+
+        <p class="hero-sub">
+          <strong>Archon</strong> provisions hermetic per-role environments across Claude Code, Codex, Gemini, and
+          Antigravity — verifying skills with 24 static security gates, composing weighted profiles in a single commit,
+          and supervising autonomous sessions inside <strong>Archon Sanctuary</strong>.
+        </p>
+
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#ecosystem">Explore Triad Architecture</a>
+          <a class="btn btn-ghost" href="#live-graph">Live Spec Graph ↓</a>
+          <a class="btn btn-ghost" href="https://github.com/relux-works/archon" target="_blank" rel="noopener noreferrer">
+            GitHub →
+          </a>
+        </div>
+
+        <div class="metrics-wrap">
+          <div class="metrics-caption">
+            <span class="metrics-caption-left">
+              <span class="pulse-dot"></span>
+              <span><strong>Live specification metrics from the Archon Axiloom board</strong> — auto-synced via <code>axiloom-spec-sync</code></span>
+            </span>
+            <span class="metrics-caption-right mono">
+              <span id="hero-provenance">verified via spec-graph.json</span>
+              <a href="#live-graph" class="metrics-verify">Inspect ↓</a>
+            </span>
+          </div>
+          <div class="metrics-strip" id="metrics-strip">
+            <div class="metric-card">
+              <span class="metric-label">Axioms (Roots)</span>
+              <strong class="metric-value" id="stat-axioms">—</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Accepted Specs</span>
+              <strong class="metric-value" id="stat-specs">—</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Support Edges</span>
+              <strong class="metric-value" id="stat-edges">—</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Grounded Work</span>
+              <strong class="metric-value" id="stat-work">—</strong>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">Journal Seq</span>
+              <strong class="metric-value mono" id="stat-seq">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ecosystem">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Modular Triad Architecture · Archon + Pantheon + Sanctuary</span>
+            <h2>Strict boundary separation: Manager, Runtime Pantheon &amp; Session Sanctuary</h2>
+            <p class="section-desc">
+              Every agent runtime runs inside an isolated managed home under <code>~/.archon/environments/&lt;env&gt;/&lt;runtime&gt;</code>
+              with content-addressed skill materialization, 24 static security analyzers, and supervised PTY/headless orchestration.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <article class="feature-card eco-card">
+            <div class="eco-head">
+              <span class="badge badge-violet">Environment &amp; Profile Manager</span>
+              <a class="eco-repo mono" href="https://github.com/relux-works/archon" target="_blank" rel="noopener noreferrer">relux-works/archon ↗</a>
+            </div>
+            <h3>Archon Core (<code>archon</code>)</h3>
+            <p>
+              Declarative environment resolution (<code>archon env resolve</code>), single-commit profile composition
+              with <code>curator-root-context-v2</code> lock headers, <code>go-v1</code> skill materialization with
+              24-check AST security analysis, and one-command <code>archon profile sync --all</code>.
+            </p>
+            <div class="eco-pills mono"><span>archon env resolve</span><span>archon profile sync</span><span>24-Check Skillcheck</span><span>go-v1 Materializer</span></div>
+          </article>
+
+          <article class="feature-card eco-card">
+            <div class="eco-head">
+              <span class="badge badge-cyan">3-Facet Agent Runtime Harnesses</span>
+              <a class="eco-repo mono" href="https://github.com/relux-works/archon-pantheon" target="_blank" rel="noopener noreferrer">relux-works/archon-pantheon ↗</a>
+            </div>
+            <h3>Archon Pantheon</h3>
+            <p>
+              Unified 3-facet runtime plugin library (<code>ManagedHome</code>, <code>Launch</code>, <code>SessionDriver</code>)
+              supporting Claude Code, Codex, Gemini CLI, and Antigravity without leaking host credentials or polluting
+              <code>$HOME</code>.
+            </p>
+            <div class="eco-pills mono"><span>ManagedHome</span><span>Launch</span><span>SessionDriver</span><span>Claude · Codex · Gemini · AGY</span></div>
+          </article>
+
+          <article class="feature-card eco-card">
+            <div class="eco-head">
+              <span class="badge badge-emerald">Supervised Agent Session Host</span>
+              <a class="eco-repo mono" href="https://github.com/relux-works/archon-sanctuary" target="_blank" rel="noopener noreferrer">relux-works/archon-sanctuary ↗</a>
+            </div>
+            <h3>Archon Sanctuary (<code>archon-sanctuary</code>)</h3>
+            <p>
+              Autonomous session supervisor with hot-reloadable <code>Auto-Unstuck</code> recovery rules,
+              quiescence-aware <code>GoalChain</code> progression, live <code>headless ↔ interactive</code>
+              <code>SwitchMode</code>, and 3-mode access control (<code>locked | local | remote</code> TLS 1.3 + SSH Ed25519 key pinning).
+            </p>
+            <div class="eco-pills mono"><span>Auto-Unstuck</span><span>GoalChain</span><span>SwitchMode</span><span>TLS 1.3 + SSH Pinning</span></div>
+          </article>
+
+          <article class="feature-card eco-card">
+            <div class="eco-head">
+              <span class="badge badge-amber">4-Tier Composable Role Taxonomy</span>
+              <a class="eco-repo mono" href="https://github.com/relux-works/agentic-profiles" target="_blank" rel="noopener noreferrer">relux-works/agentic-profiles ↗</a>
+            </div>
+            <h3>Agentic Profiles</h3>
+            <p>
+              Strict 4-tier profile architecture (<code>layers/</code>, <code>capabilities/</code>, <code>roles/</code>,
+              <code>scoped/</code>) enforcing <code>&lt;= 15 KB</code> composed role budgets, portable role contracts,
+              and local workspace bindings.
+            </p>
+            <div class="eco-pills mono"><span>layers &lt;= 4KB</span><span>capabilities &lt;= 4KB</span><span>roles &lt;= 15KB</span><span>Single-Commit Inheritance</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="live-graph">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Live Self-Updating Specification Graph</span>
+            <h2>Every accepted axiom &amp; SPEC — pulled live from Axiloom</h2>
+            <p class="section-desc">
+              Whenever a specification lands in Axiloom's <code>knowledge</code> dimension, an HMAC-signed
+              <code>axiloom-hook-sdk</code> bridge hook triggers <code>axiloom-spec-sync</code>, regenerating
+              <code>site/data/spec-graph.json</code> with zero manual edits.
+            </p>
+          </div>
+          <div class="sync-meta" id="sync-meta">
+            <span class="mono" id="sync-timestamp">Loading live snapshot…</span>
+            <button class="btn btn-ghost btn-sm" id="btn-reload" type="button">↻ Reload</button>
+          </div>
+        </div>
+
+        <div class="graph-shell">
+          <div class="graph-toolbar">
+            <div class="filter-group" role="tablist" aria-label="Filter node type">
+              <button class="chip active" data-filter="all" type="button">All</button>
+              <button class="chip" data-filter="axiom" type="button"><span class="dot dot-axiom"></span>Axioms</button>
+              <button class="chip" data-filter="spec" type="button"><span class="dot dot-spec"></span>Specs</button>
+              <button class="chip hidden" data-filter="profile" id="chip-filter-profile" type="button"><span class="dot dot-profile"></span>Profiles</button>
+              <button class="chip hidden" data-filter="registry" id="chip-filter-registry" type="button"><span class="dot dot-registry"></span>Registries</button>
+              <button class="chip hidden" data-filter="conformance" id="chip-filter-conformance" type="button"><span class="dot dot-conformance"></span>Conformance</button>
+              <button class="chip" data-filter="adr" id="chip-filter-adr" type="button"><span class="dot dot-adr"></span>ADRs</button>
+            </div>
+            <div class="toolbar-right">
+              <input id="graph-search" class="search-input" type="search" placeholder="Filter by key, title, or repo…" aria-label="Filter specification graph" />
+              <div class="zoom-controls">
+                <button class="icon-btn" id="btn-zoom-out" type="button" title="Zoom out">−</button>
+                <button class="icon-btn" id="btn-zoom-fit" type="button" title="Fit to view">Fit</button>
+                <button class="icon-btn" id="btn-zoom-in" type="button" title="Zoom in">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="graph-workspace">
+            <div class="graph-canvas-wrap" id="graph-canvas-wrap">
+              <svg id="spec-svg" class="spec-svg" role="img" aria-label="Interactive Axiloom specification graph"></svg>
+              <div class="graph-hint">Drag to pan · Scroll to zoom · Click any node to inspect support chain &amp; linked tasks</div>
+            </div>
+
+            <aside class="inspector" id="inspector">
+              <div class="inspector-empty" id="inspector-empty">
+                <div class="inspector-icon">◈</div>
+                <h3>Inspect any specification</h3>
+                <p>Select an axiom or SPEC node to trace its upstream premises, downstream dependents, and linked delivery epics or release trains.</p>
+              </div>
+              <div class="inspector-body hidden" id="inspector-body"></div>
+            </aside>
+          </div>
+        </div>
+
+        <details class="compiled-spec-drawer" id="compiled-spec-drawer">
+          <summary class="compiled-spec-summary">
+            <div class="compiled-spec-summary-left">
+              <span class="badge badge-violet">Unified Specification</span>
+              <strong>Full Compiled Specification Document</strong>
+              <span class="compiled-spec-hint">Expand to read or copy the complete specification assembled from the live epistemic graph</span>
+            </div>
+            <div class="compiled-spec-summary-right mono">
+              <span id="compiled-spec-stats">— nodes · — lines</span>
+              <span class="compiled-spec-chevron">▾</span>
+            </div>
+          </summary>
+          <div class="compiled-spec-body">
+            <div class="compiled-spec-toolbar">
+              <div class="filter-group" id="compiled-spec-view-tabs" role="tablist" aria-label="Compiled specification view mode">
+                <button class="chip active" data-spec-view="rendered" type="button">Structured Reader</button>
+                <button class="chip" data-spec-view="markdown" type="button">Raw Markdown (.md)</button>
+              </div>
+              <div class="toolbar-right">
+                <a class="btn btn-ghost btn-sm" href="./data/compiled-spec.md" target="_blank" rel="noopener noreferrer">Open .md ↗</a>
+                <button class="btn btn-ghost btn-sm" id="btn-copy-compiled-spec" type="button">Copy Full Spec</button>
+              </div>
+            </div>
+            <div class="compiled-spec-rendered" id="compiled-spec-rendered"></div>
+            <pre class="compiled-spec-raw hidden" id="compiled-spec-raw"><code id="compiled-spec-code">Loading compiled specification…</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Hermetic Isolation &amp; 24-Gate Security</span>
+            <h2>Zero host pollution. Deterministic skill &amp; context compilation.</h2>
+            <p class="section-desc">
+              Archon compiles multi-layer profile trees into verifiable root contexts with SHA-256 lock headers and
+              validates every Go skill binary through 24 AST &amp; binary analyzers before materialization.
+            </p>
+          </div>
+        </div>
+
+        <div class="card-grid-3">
+          <article class="feature-card">
+            <span class="badge badge-amber">Managed Homes</span>
+            <h3>Per-Role Environment Isolation</h3>
+            <p>
+              Each environment resolves into an isolated runtime home under <code>~/.archon/environments/&lt;env&gt;/&lt;runtime&gt;</code>
+              with dedicated MCP configs, rules, and skill binaries — never mutating global user dotfiles.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="badge badge-violet">24-Gate Skillcheck</span>
+            <h3>AST &amp; Binary Security Verification</h3>
+            <p>
+              Every <code>go-v1</code> skill is checked for forbidden network/exec primitives, ambient environment escape,
+              parent-directory traversal, and unmanaged home writes before installation.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="badge badge-emerald">Root Context v2</span>
+            <h3>Weighted Single-Commit Composition</h3>
+            <p>
+              Compose <code>layers/</code>, <code>capabilities/</code>, and <code>roles/</code> with deterministic
+              <code>winner=higher-weight</code> precedence, glob file filtering, and drift-detecting SHA-256 locks.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="agent-dx">
+      <div class="container split-grid">
+        <div>
+          <span class="section-kicker">One-Command Fleet Synchronization</span>
+          <h2>Install, resolve, and supervise agent roles in seconds</h2>
+          <p class="section-desc">
+            Install a role from <code>agentic-profiles</code> and resolve all bound environments in a single command,
+            or launch supervised autonomous sessions under <code>archon-sanctuary</code> with dynamic self-guiding contracts.
+          </p>
+          <ul class="check-list">
+            <li>Single-commit same-repo inheritance without circular SHA pinning</li>
+            <li>One-command <code>archon profile sync --all</code> across every installed profile &amp; environment</li>
+            <li>Dynamic <code>archon-sanctuary guide</code> orientation with live GoalChain &amp; access mode contracts</li>
+            <li>Seamless live <code>SwitchMode</code> between headless background execution and interactive PTY takeover</li>
+          </ul>
+        </div>
+
+        <div class="terminal-card">
+          <div class="terminal-bar">
+            <span class="t-dot t-red"></span><span class="t-dot t-amber"></span><span class="t-dot t-green"></span>
+            <span class="t-title mono">archon · fleet session</span>
+          </div>
+          <pre class="terminal-code"><code><span class="t-prompt">$</span> archon profile install https://github.com/relux-works/agentic-profiles \
+    --directory roles/cto --as cto --replace --resolve
+<span class="t-emerald">✓ installed</span> profile=cto (curator-root-context-v2 · 11.4 KB)
+<span class="t-cyan">✓ resolved</span>  env=cto runtime=antigravity skills=3
+
+<span class="t-prompt">$</span> archon-sanctuary guide
+<span class="t-dim"># Session: cto · mode=interactive · access=local (TLS 1.3 + SSH Ed25519)</span>
+<span class="t-violet">⚡ auto-unstuck:</span> enabled (hot-reloadable rules)
+<span class="t-emerald">→ GoalChain:</span>    quiescence-aware progression active</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="live-config">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Live Config-as-Code Example</span>
+            <h2>Real declarative configuration — exported live from Axiloom</h2>
+            <p class="section-desc">
+              Every schema, FSM transition, validation rule, multi-repo reaction, and hook subscription lives as data.
+              A second HMAC hook (<code>action: "sync_config_example"</code>) calls <code>projects.export_config</code>
+              whenever a spec lands and refreshes <code>site/data/config-example.json</code> automatically.
+            </p>
+          </div>
+          <div class="sync-meta">
+            <span class="mono" id="config-sync-meta">Loading live config…</span>
+            <button class="btn btn-ghost btn-sm" id="btn-copy-config" type="button">Copy JSON</button>
+            <button class="btn btn-ghost btn-sm" id="btn-reload-config" type="button">↻ Reload</button>
+          </div>
+        </div>
+
+        <div class="config-shell">
+          <div class="config-toolbar">
+            <div class="filter-group" id="config-tabs" role="tablist" aria-label="Config section">
+              <button class="chip active" data-cfg-tab="hooks" type="button">Hooks</button>
+              <button class="chip" data-cfg-tab="reactions" type="button">Reactions</button>
+              <button class="chip" data-cfg-tab="guide" type="button">Project Guide</button>
+              <button class="chip" data-cfg-tab="schemas" type="button">Schemas &amp; Rules</button>
+              <button class="chip" data-cfg-tab="full" type="button">Full JSON</button>
+            </div>
+            <div class="config-badges mono" id="config-badges"></div>
+          </div>
+
+          <div class="config-subbar hidden" id="config-schema-pills"></div>
+
+          <div class="config-viewer">
+            <pre class="config-code"><code id="config-code-el">Loading configuration example…</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="automation">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Supervised Execution · archon-sanctuary</span>
+            <h2>Autonomous session hosting with GoalChains, Auto-Unstuck &amp; TLS 1.3</h2>
+            <p class="section-desc">
+              <code>archon-sanctuary</code> wraps any Pantheon runtime driver in a resilient supervisor with hot-reloadable
+              unstuck rules, quiescence detection, live headless/interactive mode switching, and 3-tier access control.
+            </p>
+          </div>
+        </div>
+
+        <div class="flow-grid">
+          <div class="flow-step">
+            <span class="flow-num mono">01 · ISOLATE</span>
+            <h4>Pantheon ManagedHome</h4>
+            <p>Materialize role context, skills, and MCP servers into an isolated environment directory with SHA-256 drift locks.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num mono">02 · SUPERVISE</span>
+            <h4>Auto-Unstuck Engine</h4>
+            <p>Detect stalled turns, transient stream drops, or permission prompts and apply hot-reloadable recovery actions.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num mono">03 · PROGRESS</span>
+            <h4>Quiescence GoalChains</h4>
+            <p>Advance multi-stage autonomous goals only after true driver quiescence, preventing premature prompt injection.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-num mono">04 · SECURE</span>
+            <h4>3-Mode Access Control</h4>
+            <p>Operate in <code>locked</code>, <code>local</code>, or <code>remote</code> mode with TLS 1.3 and SSH <code>authorized_keys</code> Ed25519 key pinning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name">archon</span>
+        <span class="footer-sep">·</span>
+        <span class="text-muted">Built &amp; dogfooded by relux-works</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/relux-works/archon" target="_blank" rel="noopener noreferrer">archon</a>
+        <a href="https://github.com/relux-works/archon-pantheon" target="_blank" rel="noopener noreferrer">pantheon</a>
+        <a href="https://github.com/relux-works/archon-sanctuary" target="_blank" rel="noopener noreferrer">sanctuary</a>
+        <a href="https://github.com/relux-works/agentic-profiles" target="_blank" rel="noopener noreferrer">profiles</a>
+        <a href="https://github.com/relux-works/archon-landing" target="_blank" rel="noopener noreferrer">landing</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

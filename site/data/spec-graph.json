@@ -1,0 +1,379 @@
+{
+  "schema": "axiloom-spec-graph/v1",
+  "generated_at": "2026-11-27T00:41:36Z",
+  "project_id": "proj_l55wt34i7pombcantpkdyridpy",
+  "project_name": "Archon",
+  "as_of_seq": 213,
+  "stats": {
+    "total_nodes": 12,
+    "axioms": 1,
+    "specs": 8,
+    "registries": 1,
+    "conformance": 1,
+    "adrs": 1,
+    "support_edges": 14,
+    "linked_work_items": 11,
+    "repos": {
+      "curator": 20,
+      "curator-agent-launcher": 10,
+      "curator-runtimes": 18,
+      "relux-works/curator": 1,
+      "relux-works/curator-runtimes": 1
+    }
+  },
+  "nodes": [
+    {
+      "id": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "entity_id": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "key": "AXIOM-261126-39atr4",
+      "type": "axiom",
+      "title": "Curator Protocol \u0026 Agent Environment Manager Foundation",
+      "summary": "Root epistemic anchor for Curator (relux-works/curator) and related specs/CIPs. Curator is the single owner of agent profiles, managed homes, skills, MCP configuration, directory trust, and session snapshots.",
+      "body": "Root epistemic anchor for Curator (relux-works/curator) and related specs/CIPs. Curator is the single owner of agent profiles, managed homes, skills, MCP configuration, directory trust, and session snapshots.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "depth": 0
+    },
+    {
+      "id": "ent_mcswbtr2ykficsf2oqsjuzeeq4",
+      "entity_id": "ent_mcswbtr2ykficsf2oqsjuzeeq4",
+      "key": "SPEC-001",
+      "type": "spec",
+      "title": "SPEC-2: Kimi Code CLI (kimi_code) end-to-end support across curator, curator-runtimes, and curator-agent-launcher",
+      "summary": "Add full plugin-oriented support for MoonshotAI Kimi Code CLI (verified on kimi 2.8.1) across all three repos:\n1. curator-runtimes:\n   - Upgrade pkg/agentic/systems/kimi release capability to semver range \u003e=2.6.3,\u003c3.0.0 (covering live kimi 2.8.1) with yolo ...",
+      "body": "Add full plugin-oriented support for MoonshotAI Kimi Code CLI (verified on kimi 2.8.1) across all three repos:\n1. curator-runtimes:\n   - Upgrade pkg/agentic/systems/kimi release capability to semver range \u003e=2.6.3,\u003c3.0.0 (covering live kimi 2.8.1) with yolo (--yolo) support.\n   - Add pkg/vendorplugin/vendors/moonshot vendor plugin (kimi-for-coding, kimi-k2.5, kimi-k2-thinking) so Moonshot models work out of the box and can be freely extended via ~/.curator/catalog.toml under [vendors.moonshot.models.*].\n   - Support CuratorContext (v2/v3/v4 env-transport fragment) on kimi system plugin (KIMI_CODE_HOME).\n2. curator:\n   - Add internal/harness/kimi_code managed-home adapter (canonical id kimi_code, alias kimi, env transport KIMI_CODE_HOME, default ~/.kimi-code, root AGENTS.md, skills/, mcp.json mcpServers-json, credentials.json passthrough, verified release 2.8.1).\n   - Extend harnessapi.ManagedHomeSpec with EnvVar so env-transport managed adapters register cleanly through harnessregistry.\n3. curator-agent-launcher:\n   - Map kimi_code (alias kimi) -\u003e system kimi, register kimi system + moonshot vendor + kimi runtime, support ~/.curator/catalog.toml overrides, and verify live E2E launch against real kimi 2.8.1.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_cl47n3n6ql642wsodkv47524ve",
+      "depth": 1,
+      "linked_work": [
+        {
+          "key": "DELIV-001",
+          "type": "deliverable",
+          "title": "Upgrade kimi plugin (semver 2.6.3..3.0.0) and add moonshot vendor in curator-runtimes",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator-runtimes"
+        },
+        {
+          "key": "DELIV-002",
+          "type": "deliverable",
+          "title": "Add kimi_code (alias kimi) managed-home adapter in curator",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator"
+        },
+        {
+          "key": "DELIV-003",
+          "type": "deliverable",
+          "title": "Wire kimi_code / moonshot into curator-agent-launcher and verify live kimi 2.8.1 E2E",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator-agent-launcher"
+        },
+        {
+          "key": "EPIC-001",
+          "type": "epic",
+          "title": "Kimi Code CLI (kimi_code) E2E Support",
+          "state": "shipped",
+          "dimension": "taskboard",
+          "repo": "curator"
+        }
+      ]
+    },
+    {
+      "id": "ent_vyvtyhmf6zxm4b5whbna3j3vk4",
+      "entity_id": "ent_vyvtyhmf6zxm4b5whbna3j3vk4",
+      "key": "SPEC-002",
+      "type": "spec",
+      "title": "SPEC-3: Unified 3-Facet Agent Runtime Plugins (ManagedHome, Launch, SessionDriver) in curator-runtimes",
+      "summary": "Consolidate all vendor-agent specifics into curator-runtimes so each agent plugin (pkg/agentic/systems/*) exposes 3 composable facets: (1) ManagedHome / Harness Layout facet (pkg/harnessapi + per-system ManagedHomeSpec \u0026 Adapter migrated from curator/intern...",
+      "body": "Consolidate all vendor-agent specifics into curator-runtimes so each agent plugin (pkg/agentic/systems/*) exposes 3 composable facets: (1) ManagedHome / Harness Layout facet (pkg/harnessapi + per-system ManagedHomeSpec \u0026 Adapter migrated from curator/internal/harness* so curator imports curator-runtimes), (2) Launch / Capabilities / ModelCatalog facet (existing pkg/agentic.System with canonical IDs + aliases like claude/claude_code, codex/codex_cli, agy/antigravity, kimi/kimi_code, gemini, opencode, cursor, windsurf, pi, qwen, muse), and (3) SessionDriver facet (pkg/sessiondriver migrated from curator-session-host/internal/adapterprotocol + codexadapter + claude stream-json so curator-session-host imports curator-runtimes).",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_e2ajrf4yaztodhb53xmx5gzheq",
+      "depth": 1,
+      "linked_work": [
+        {
+          "key": "STORY-007",
+          "type": "story",
+          "title": "Consolidate 3-facet vendor agent plugins (ManagedHome, Launch, SessionDriver) into curator-runtimes and wire curator \u0026 curator-session-host",
+          "state": "accepted",
+          "dimension": "taskboard",
+          "repo": "curator-runtimes"
+        }
+      ]
+    },
+    {
+      "id": "ent_moqww35nwzlkykknuedwz7x2ci",
+      "entity_id": "ent_moqww35nwzlkykknuedwz7x2ci",
+      "key": "SPEC-003",
+      "type": "spec",
+      "title": "SPEC-004: Curator RSI — Same-Repo Relative Requires, Two-Level Skill File Filtering, Profile Install --replace/Sync, SkillCheck Guards, and Native Curator Run",
+      "summary": "## 1. Abstract \u0026 Scope\nThis specification defines the Curator RSI improvements across relux-works/curator and relux-works/agentic-profiles: same-repo relative directory requirement inheritance, two-level skill file filtering (include/exclude globs in agent-...",
+      "body": "## 1. Abstract \u0026 Scope\nThis specification defines the Curator RSI improvements across relux-works/curator and relux-works/agentic-profiles: same-repo relative directory requirement inheritance, two-level skill file filtering (include/exclude globs in agent-skill.json and requires.skills), idempotent profile install --replace --resolve and profile sync [\u003cname\u003e|--all], semver tool release compatibility and skillcheck production guards, and native curator run fallback via curator-runtimes.\n\n## 2. Terminology \u0026 Normative Invariants\n- A directory-addressed requirement in requires.contexts, requires.skills, or requires.mcp that omits git and revision/tag/range (or specifies self) MUST inherit the enclosing package git source and resolved commit SHA.\n- Skill file selection MUST support ** recursive globs and merge producer agent-skill.json files with consumer requires.skills.\u003cname\u003e files.\n- internal/skillcheck MUST enforce broken relative reference checks, SKILL.md context size budgets (8 KB warning / 24 KB error), hidden Unicode \u0026 secret scanning, and script executable/shebang checks without requiring shell-shim boilerplate prose.\n\n## 3. State Machine \u0026 Data Model\n- Profile install with --replace (--force) transitions an existing named profile lock in-place and with --resolve repairs bound managed homes.\n- Profile sync [\u003cname\u003e|--all] advances commit-pinned git profiles to remote HEAD (or --revision), updates locks, and repairs bound managed homes.\n\n## 4. Protocol / Wire / CLI / Config Contract\n- agent-context.json schema \u003e= 2 accepts files / include / exclude on requires.skills.\u003cname\u003e and same-repo directory-only entries across requires.contexts, requires.skills, and requires.mcp.\n- agent-skill.json schema \u003e= 2 accepts files: {include, exclude} and top-level include / exclude.\n- curator run \u003cenv-id\u003e falls back to in-process envprofile.Resolve + curator-runtimes fragment decoding when no external curator-run binary is installed.\n\n## 5. Security \u0026 Access Control Considerations\n- Hidden bidi/zero-width/tag Unicode characters and hardcoded private keys or API tokens in materialized skill files MUST fail skillcheck with error severity.\n- Hard runtime/build root exclusions and path-traversal guards remain enforced on all producer and consumer file selections.\n\n## 6. Verification \u0026 Conformance Matrix\n- Verified by unit and -race suites across internal/contextpkg, internal/contextresolve, internal/whitelist, internal/skillspec, internal/skillcheck, internal/codexskillcheck, internal/envregistry, internal/envprofile, internal/harnessboundary, and cmd/curator.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_angayq5vnmpvssn7g6wpnqjp7e",
+      "depth": 1,
+      "linked_work": [
+        {
+          "key": "STORY-012",
+          "type": "story",
+          "title": "Curator RSI: same-repo relative requires, skill include/exclude filtering, profile install --replace/sync, semver warning cleanup, and native curator run",
+          "state": "accepted",
+          "dimension": "taskboard",
+          "repo": "curator"
+        }
+      ]
+    },
+    {
+      "id": "ent_ncslb5kknimt4vxmkhkddtfwji",
+      "entity_id": "ent_ncslb5kknimt4vxmkhkddtfwji",
+      "key": "SPEC-004",
+      "type": "spec",
+      "title": "SPEC-01: Context Manifests, Same-Repo Relative Composition \u0026 Deterministic Closure Graph (AR-CTX-001..008)",
+      "summary": "## 1. Abstract, Scope \u0026 Non-Goals\nGoverns agent-context.json (schemas 1..5), deterministic weight-ordered DAG closure resolution, and same-repo relative directory inheritance.\n## 2. Normative Rule Inventory (decided)\n- AR-CTX-001 (decided): A root or layer ...",
+      "body": "## 1. Abstract, Scope \u0026 Non-Goals\nGoverns agent-context.json (schemas 1..5), deterministic weight-ordered DAG closure resolution, and same-repo relative directory inheritance.\n## 2. Normative Rule Inventory (decided)\n- AR-CTX-001 (decided): A root or layer manifest MUST declare schema_version, name, version, context.modules, and requires.{contexts,skills,mcp}.\n- AR-CTX-002 (decided): Same-Repo Relative Resolution — when a requirement in requires.{contexts,skills,mcp} specifies directory and omits git/revision/tag/range, Archon MUST inherit the parent package git source URL and resolved 40-character commit SHA.\n- AR-CTX-003 (decided): Precedence \u0026 Lock — composed context modules MUST be ordered by weight (winner=higher-weight, placement=winner-last) and bound to a canonical SHA-256 lock digest.\n## 3. Maturity: live-verified.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_pq5r2tycztxi3653qifdr5qroi",
+      "depth": 1
+    },
+    {
+      "id": "ent_oruzxghhnsfssppynmdh4va6xi",
+      "entity_id": "ent_oruzxghhnsfssppynmdh4va6xi",
+      "key": "SPEC-005",
+      "type": "spec",
+      "title": "SPEC-02: Skill Packaging, Two-Level Include/Exclude Filtering \u0026 4 Production Security Guards (AR-SKIL-001..010)",
+      "summary": "## 1. Abstract \u0026 Scope\nGoverns agent-skill.json (schemas 1..9), two-level file selection (producer agent-skill.json files.{include,exclude} merged with consumer requires.skills.\u003cname\u003e.files.{include,exclude} supporting ** globs), and static skillcheck secur...",
+      "body": "## 1. Abstract \u0026 Scope\nGoverns agent-skill.json (schemas 1..9), two-level file selection (producer agent-skill.json files.{include,exclude} merged with consumer requires.skills.\u003cname\u003e.files.{include,exclude} supporting ** globs), and static skillcheck security/budget validation.\n## 2. Normative Rule Inventory (decided)\n- AR-SKIL-001 (decided): Materialization MUST copy only effective ContextFiles after intersecting producer and consumer include/exclude globs.\n- AR-SKIL-002 (decided): Broken Relative Reference Guard (skill.broken_relative_reference) — every relative link or path in SKILL.md MUST resolve to an included file in ContextFiles.\n- AR-SKIL-003 (decided): Context Budget Guard — SKILL.md \u003e 8 KiB emits skill.skill_md_size_warning; \u003e 24 KiB fails with skill.skill_md_size_exceeded.\n- AR-SKIL-004 (decided): Prompt-Injection \u0026 Secret Scanner — any bidi/zero-width/tag Unicode character fails with skill.hidden_unicode_injection; hardcoded private keys or API tokens fail with skill.secret_detected.\n- AR-SKIL-005 (decided): Script Shebang \u0026 Executable Bit — scripts under scripts/ MUST carry a #! shebang and 0111 executable bit.\n## 3. Maturity: live-verified.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_aab3gfozxwa6577ilpc332wu5q",
+      "depth": 1
+    },
+    {
+      "id": "ent_syxuxwbhi6fjwiung5uxn77r7q",
+      "entity_id": "ent_syxuxwbhi6fjwiung5uxn77r7q",
+      "key": "SPEC-006",
+      "type": "spec",
+      "title": "SPEC-03: Managed-Home Isolation, Credential Passthrough \u0026 Environment Resolution (AR-ENV-001..009)",
+      "summary": "## 1. Abstract \u0026 Scope\nGoverns isolated per-profile managed homes (~/.archon/environments/\u003cprofile\u003e/\u003charness\u003e), atomic staging, credential symlink/file passthrough, MCP config projection, and one-command profile sync.\n## 2. Normative Rule Inventory (decided...",
+      "body": "## 1. Abstract \u0026 Scope\nGoverns isolated per-profile managed homes (~/.archon/environments/\u003cprofile\u003e/\u003charness\u003e), atomic staging, credential symlink/file passthrough, MCP config projection, and one-command profile sync.\n## 2. Normative Rule Inventory (decided)\n- AR-ENV-001 (decided): Environment resolution MUST materialize root context (CLAUDE.md/GEMINI.md/AGENTS.md), filtered skills, and MCP declarations atomically without leaking forbidden credential env vars into MCP processes.\n- AR-ENV-002 (decided): Directory-level credential symlink passthrough MUST be used for harnesses that refresh OAuth tokens via atomic temp-file rename (e.g. Kimi Code credentials/).\n- AR-ENV-003 (decided): archon profile install --replace --resolve and archon profile sync MUST atomically update profile locks and re-resolve all bound environments in one invocation.\n## 3. Maturity: live-verified.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_hrsah5e43mnbucvjwyxavhno6e",
+      "depth": 1
+    },
+    {
+      "id": "ent_t4lf23rq7m7zn3h23kyqqt7ll4",
+      "entity_id": "ent_t4lf23rq7m7zn3h23kyqqt7ll4",
+      "key": "SPEC-007",
+      "type": "spec",
+      "title": "SPEC-04: 3-Facet Modular Agent Plugins in archon-pantheon \u0026 Native In-Process Launch (AR-PANT-001..007)",
+      "summary": "## 1. Abstract \u0026 Scope\nConsolidates all vendor-agent specifics (claude, codex, agy, kimi, gemini, cursor, windsurf, opencode, pi, qwen, muse) into modular plugins in archon-pantheon exposing 3 facets: ManagedHome/HarnessAPI, System/Launch/ModelCatalog, and ...",
+      "body": "## 1. Abstract \u0026 Scope\nConsolidates all vendor-agent specifics (claude, codex, agy, kimi, gemini, cursor, windsurf, opencode, pi, qwen, muse) into modular plugins in archon-pantheon exposing 3 facets: ManagedHome/HarnessAPI, System/Launch/ModelCatalog, and SessionDriver.\n## 2. Normative Rule Inventory (decided)\n- AR-PANT-001 (decided): Every agent plugin MUST live in archon-pantheon/pkg/agentic/systems/\u003cagent\u003e and own its ManagedHomeSpec, CLI launch/permission mapping (safe/standard/yolo), semver release range capability, and wire SessionDriver.\n- AR-PANT-002 (decided): archon run MUST execute launches in-process via archon-pantheon without external launcher binary dependencies.\n## 3. Maturity: live-verified.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_si3vplratepm6b63bk7ywr6sr4",
+      "depth": 1
+    },
+    {
+      "id": "ent_jtmwwy2ah4clerbqgkbs5x63e4",
+      "entity_id": "ent_jtmwwy2ah4clerbqgkbs5x63e4",
+      "key": "SPEC-261126-4xqg5h",
+      "type": "spec",
+      "title": "SPEC-1: curator-runtimes fork, config-driven models/reasonings, and Antigravity E2E launch",
+      "summary": "1. Fork relux-works/skill-agents-management to relux-works/curator-runtimes (module github.com/relux-works/curator-runtimes), drop legacy .task-board/, bind to Curator Axiloom project.\n2. Support lightweight config-driven declaration of available harnesses,...",
+      "body": "1. Fork relux-works/skill-agents-management to relux-works/curator-runtimes (module github.com/relux-works/curator-runtimes), drop legacy .task-board/, bind to Curator Axiloom project.\n2. Support lightweight config-driven declaration of available harnesses, models, and reasoning levels (runtimes.toml / models.toml) without needing hardcoded vendor-table edits for new models or reasoning levels.\n3. End-to-end Antigravity (agy) launch with Gemini 4 Neon (xhigh) across curator, curator-runtimes, and curator-agent-launcher (curator-run): remove brittle exact-patch 1.5.16 refusal blocking agy 1.5.18+, support --model and --effort, wire curator-agent-launcher onto curator-runtimes, and verify live curator run launch.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_hjnp7cvt5xo5c5qnbsna7zowna",
+      "depth": 1,
+      "linked_work": [
+        {
+          "key": "DELIVERABLE-261126-9ribhl",
+          "type": "deliverable",
+          "title": "Fork skill-agents-management to relux-works/curator-runtimes",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator-runtimes"
+        },
+        {
+          "key": "DELIVERABLE-261126-n27ccv",
+          "type": "deliverable",
+          "title": "Wire curator-agent-launcher onto curator-runtimes \u0026 E2E agy Neon XHigh launch",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator-agent-launcher"
+        },
+        {
+          "key": "DELIVERABLE-261126-tbdj71",
+          "type": "deliverable",
+          "title": "Update Curator Antigravity adapter \u0026 build for agy 1.5.18+",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator"
+        },
+        {
+          "key": "DELIVERABLE-261126-zqwyfn",
+          "type": "deliverable",
+          "title": "Config-driven harnesses/models/reasonings \u0026 Antigravity 1.5.18+ support",
+          "state": "staged",
+          "dimension": "release",
+          "repo": "curator-runtimes"
+        },
+        {
+          "key": "EPIC-261126-x4soqv",
+          "type": "epic",
+          "title": "Antigravity E2E \u0026 curator-runtimes migration",
+          "state": "shipped",
+          "dimension": "taskboard",
+          "repo": "curator"
+        }
+      ]
+    },
+    {
+      "id": "ent_2p5rpho7hhe6c6excfhgiaim7e",
+      "entity_id": "ent_2p5rpho7hhe6c6excfhgiaim7e",
+      "key": "ADR-261126-8suw22",
+      "type": "adr",
+      "title": "ADR-1: Semver release ranges, unified agy policy + --effort, and catalog.toml wiring",
+      "summary": "Code inspection of curator-runtimes and curator-agent-launcher found three root gaps:\n1. ReleaseCapability in pkg/agentic/system.go only checks exact string equality, breaking yolo and managed launches on every patch release (e.g. agy 1.5.16 -\u003e 1.5.18). Fix...",
+      "body": "Code inspection of curator-runtimes and curator-agent-launcher found three root gaps:\n1. ReleaseCapability in pkg/agentic/system.go only checks exact string equality, breaking yolo and managed launches on every patch release (e.g. agy 1.5.16 -\u003e 1.5.18). Fix: extend ReleaseCapability with optional MinRelease / MaxReleaseExclusive semver bounds (backward-compatible with exact Release rows), and remove duplicated release checks in agy/args.go so agy/policy.go is the single source of truth (supporting 1.5.16 \u003c= v \u003c 2.0.0).\n2. agy 1.5.18 supports --effort (low|medium|high|xhigh|max) alongside per-effort model IDs (gemini-4-neon-xhigh). Upgrade agy Capabilities.EffortTransport to EffortTransportArgv and emit --effort when req.Effort is non-empty (leaving effort-none rows like gemini-4-neon-xhigh unchanged).\n3. runtimecatalog.LoadModelCatalog (~/.curator/catalog.toml) already exists in curator-runtimes for lightweight config-driven models/reasonings, but curator-agent-launcher never loads or applies it when constructing the vendor registry. Wire LoadModelCatalog + Apply into curator-agent-launcher.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_v4utkkg6byjnnh7umfksfgqtm4",
+      "depth": 2
+    },
+    {
+      "id": "ent_fzaoh3rl5l56nykwksneilwdpu",
+      "entity_id": "ent_fzaoh3rl5l56nykwksneilwdpu",
+      "key": "CONF-001",
+      "type": "conformance",
+      "title": "CONF-001: Archon Security, Boundary, Skill-Integrity \u0026 Race-Enabled Conformance Suite",
+      "summary": "Verification suite covering contextpkg, contextresolve, whitelist ** glob filtering, skillcheck 4 production guards (broken references, 8KB/24KB budgets, hidden Unicode/secret injection, script +x/shebang), skillintegrity SHA-256 verification, and harnessbo...",
+      "body": "Verification suite covering contextpkg, contextresolve, whitelist ** glob filtering, skillcheck 4 production guards (broken references, 8KB/24KB budgets, hidden Unicode/secret injection, script +x/shebang), skillintegrity SHA-256 verification, and harnessboundary pure-import checks.",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_jeqsxbqi5gu625uh6pji5o5mmm",
+      "depth": 2
+    },
+    {
+      "id": "ent_7ckf4jcahtjzyiv7ijjr25r7ry",
+      "entity_id": "ent_7ckf4jcahtjzyiv7ijjr25r7ry",
+      "key": "REG-001",
+      "type": "registry",
+      "title": "REG-001: Archon Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes \u0026 Capability Matrix",
+      "summary": "Authoritative schema and diagnostic registry for Archon profiles, skills, capabilities (network, filesystem, exec, secrets, env_read), and CCJ-1 content-addressed skill integrity (curator.skill-integrity/1).",
+      "body": "Authoritative schema and diagnostic registry for Archon profiles, skills, capabilities (network, filesystem, exec, secrets, env_read), and CCJ-1 content-addressed skill integrity (curator.skill-integrity/1).",
+      "state": "accepted",
+      "support_state": "supported",
+      "head_revision_id": "rev_mlful5xmthz6jqb6j33jg44zfi",
+      "depth": 2
+    }
+  ],
+  "edges": [
+    {
+      "id": "sg_zzd6rhud2s7xzmdfnqneubsz2a:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_jtmwwy2ah4clerbqgkbs5x63e4",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_eo4564grwr3g7gxhmkymwdbbfy:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_mcswbtr2ykficsf2oqsjuzeeq4",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_ijtfmjfvatriw2qc3zauwx4sym:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_moqww35nwzlkykknuedwz7x2ci",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_ywa2itp5c67ljfkayerfmbkrim:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_ncslb5kknimt4vxmkhkddtfwji",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_kabe2hp32gloz73q2ookfuhrze:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_oruzxghhnsfssppynmdh4va6xi",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_sbgsy46eyxrx54bmhhht4eb47i:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_syxuxwbhi6fjwiung5uxn77r7q",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_bghhoydes3fo6bcvntq3ydmjlq:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_t4lf23rq7m7zn3h23kyqqt7ll4",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_cbrb5xaauyx5d22koqieknxypm:rev_qwfzvztcgu7mrn4jpeqoq2h2nu",
+      "source": "ent_fyvo4k4lhus5nxar7tbrc5lfxu",
+      "target": "ent_vyvtyhmf6zxm4b5whbna3j3vk4",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_h26wfplnic2pki2cl6oxdbi43i:rev_hjnp7cvt5xo5c5qnbsna7zowna",
+      "source": "ent_jtmwwy2ah4clerbqgkbs5x63e4",
+      "target": "ent_2p5rpho7hhe6c6excfhgiaim7e",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_ip2d54ivdadn6xx6cafap7u5am:rev_pq5r2tycztxi3653qifdr5qroi",
+      "source": "ent_ncslb5kknimt4vxmkhkddtfwji",
+      "target": "ent_7ckf4jcahtjzyiv7ijjr25r7ry",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_ip2d54ivdadn6xx6cafap7u5am:rev_aab3gfozxwa6577ilpc332wu5q",
+      "source": "ent_oruzxghhnsfssppynmdh4va6xi",
+      "target": "ent_7ckf4jcahtjzyiv7ijjr25r7ry",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_p27jltwjftz3f3hufifpxsk7fy:rev_aab3gfozxwa6577ilpc332wu5q",
+      "source": "ent_oruzxghhnsfssppynmdh4va6xi",
+      "target": "ent_fzaoh3rl5l56nykwksneilwdpu",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_p27jltwjftz3f3hufifpxsk7fy:rev_hrsah5e43mnbucvjwyxavhno6e",
+      "source": "ent_syxuxwbhi6fjwiung5uxn77r7q",
+      "target": "ent_fzaoh3rl5l56nykwksneilwdpu",
+      "kind": "supports",
+      "label": "supports"
+    },
+    {
+      "id": "sg_p27jltwjftz3f3hufifpxsk7fy:rev_si3vplratepm6b63bk7ywr6sr4",
+      "source": "ent_t4lf23rq7m7zn3h23kyqqt7ll4",
+      "target": "ent_fzaoh3rl5l56nykwksneilwdpu",
+      "kind": "supports",
+      "label": "supports"
+    }
+  ],
+  "compiled_markdown": "# Archon — Unified Compiled Specification\n\n- **Project ID:** `proj_l55wt34i7pombcantpkdyridpy`\n- **Journal Sequence (`as_of_seq`):** `#213`\n- **Generated At:** `2026-11-27T00:41:36Z`\n- **Total Epistemic Nodes:** `12` (`14` support edges)\n\n## Table of Contents\n\n- **1. Root Axioms (Foundational Invariants)**\n  - [`AXIOM-261126-39atr4` — Curator Protocol \u0026 Agent Environment Manager Foundation](#axiom-261126-39atr4)\n- **2. Normative Specifications (RFC 2119 / RFC 8174)**\n  - [`SPEC-001` — SPEC-2: Kimi Code CLI (kimi_code) end-to-end support across curator, curator-runtimes, and curator-agent-launcher](#spec-001)\n  - [`SPEC-002` — SPEC-3: Unified 3-Facet Agent Runtime Plugins (ManagedHome, Launch, SessionDriver) in curator-runtimes](#spec-002)\n  - [`SPEC-003` — SPEC-004: Curator RSI — Same-Repo Relative Requires, Two-Level Skill File Filtering, Profile Install --replace/Sync, SkillCheck Guards, and Native Curator Run](#spec-003)\n  - [`SPEC-004` — SPEC-01: Context Manifests, Same-Repo Relative Composition \u0026 Deterministic Closure Graph (AR-CTX-001..008)](#spec-004)\n  - [`SPEC-005` — SPEC-02: Skill Packaging, Two-Level Include/Exclude Filtering \u0026 4 Production Security Guards (AR-SKIL-001..010)](#spec-005)\n  - [`SPEC-006` — SPEC-03: Managed-Home Isolation, Credential Passthrough \u0026 Environment Resolution (AR-ENV-001..009)](#spec-006)\n  - [`SPEC-007` — SPEC-04: 3-Facet Modular Agent Plugins in archon-pantheon \u0026 Native In-Process Launch (AR-PANT-001..007)](#spec-007)\n  - [`SPEC-261126-4xqg5h` — SPEC-1: curator-runtimes fork, config-driven models/reasonings, and Antigravity E2E launch](#spec-261126-4xqg5h)\n- **4. SSOT Machine-Readable Registries \u0026 Schemas**\n  - [`REG-001` — REG-001: Archon Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes \u0026 Capability Matrix](#reg-001)\n- **5. Executable Conformance Suites \u0026 Vector Matrices**\n  - [`CONF-001` — CONF-001: Archon Security, Boundary, Skill-Integrity \u0026 Race-Enabled Conformance Suite](#conf-001)\n- **6. Architectural Decision Records \u0026 RFCs**\n  - [`ADR-261126-8suw22` — ADR-1: Semver release ranges, unified agy policy + --effort, and catalog.toml wiring](#adr-261126-8suw22)\n\n---\n\n## 1. Root Axioms (Foundational Invariants)\n\n### `AXIOM-261126-39atr4` — Curator Protocol \u0026 Agent Environment Manager Foundation\n\n- **Type:** `axiom` · **State:** `accepted` · **Support:** `supported` · **Depth:** `0` · **Revision:** `rev_qwfzvztcgu7mrn4jpeqoq2h2nu`\n- **Supports Downstream:** `SPEC-261126-4xqg5h`, `SPEC-001`, `SPEC-003`, `SPEC-004`, `SPEC-005`, `SPEC-006`, `SPEC-007`, `SPEC-002`\n\nRoot epistemic anchor for Curator (relux-works/curator) and related specs/CIPs. Curator is the single owner of agent profiles, managed homes, skills, MCP configuration, directory trust, and session snapshots.\n\n---\n\n## 2. Normative Specifications (RFC 2119 / RFC 8174)\n\n### `SPEC-001` — SPEC-2: Kimi Code CLI (kimi_code) end-to-end support across curator, curator-runtimes, and curator-agent-launcher\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_cl47n3n6ql642wsodkv47524ve`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Pinned Operational Work:** `DELIV-001` (release/staged), `DELIV-002` (release/staged), `DELIV-003` (release/staged), `EPIC-001` (taskboard/shipped)\n\nAdd full plugin-oriented support for MoonshotAI Kimi Code CLI (verified on kimi 2.8.1) across all three repos:\n1. curator-runtimes:\n   - Upgrade pkg/agentic/systems/kimi release capability to semver range \u003e=2.6.3,\u003c3.0.0 (covering live kimi 2.8.1) with yolo (--yolo) support.\n   - Add pkg/vendorplugin/vendors/moonshot vendor plugin (kimi-for-coding, kimi-k2.5, kimi-k2-thinking) so Moonshot models work out of the box and can be freely extended via ~/.curator/catalog.toml under [vendors.moonshot.models.*].\n   - Support CuratorContext (v2/v3/v4 env-transport fragment) on kimi system plugin (KIMI_CODE_HOME).\n2. curator:\n   - Add internal/harness/kimi_code managed-home adapter (canonical id kimi_code, alias kimi, env transport KIMI_CODE_HOME, default ~/.kimi-code, root AGENTS.md, skills/, mcp.json mcpServers-json, credentials.json passthrough, verified release 2.8.1).\n   - Extend harnessapi.ManagedHomeSpec with EnvVar so env-transport managed adapters register cleanly through harnessregistry.\n3. curator-agent-launcher:\n   - Map kimi_code (alias kimi) -\u003e system kimi, register kimi system + moonshot vendor + kimi runtime, support ~/.curator/catalog.toml overrides, and verify live E2E launch against real kimi 2.8.1.\n\n---\n\n### `SPEC-002` — SPEC-3: Unified 3-Facet Agent Runtime Plugins (ManagedHome, Launch, SessionDriver) in curator-runtimes\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_e2ajrf4yaztodhb53xmx5gzheq`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Pinned Operational Work:** `STORY-007` (taskboard/accepted)\n\nConsolidate all vendor-agent specifics into curator-runtimes so each agent plugin (pkg/agentic/systems/*) exposes 3 composable facets: (1) ManagedHome / Harness Layout facet (pkg/harnessapi + per-system ManagedHomeSpec \u0026 Adapter migrated from curator/internal/harness* so curator imports curator-runtimes), (2) Launch / Capabilities / ModelCatalog facet (existing pkg/agentic.System with canonical IDs + aliases like claude/claude_code, codex/codex_cli, agy/antigravity, kimi/kimi_code, gemini, opencode, cursor, windsurf, pi, qwen, muse), and (3) SessionDriver facet (pkg/sessiondriver migrated from curator-session-host/internal/adapterprotocol + codexadapter + claude stream-json so curator-session-host imports curator-runtimes).\n\n---\n\n### `SPEC-003` — SPEC-004: Curator RSI — Same-Repo Relative Requires, Two-Level Skill File Filtering, Profile Install --replace/Sync, SkillCheck Guards, and Native Curator Run\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_angayq5vnmpvssn7g6wpnqjp7e`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Pinned Operational Work:** `STORY-012` (taskboard/accepted)\n\n## 1. Abstract \u0026 Scope\nThis specification defines the Curator RSI improvements across relux-works/curator and relux-works/agentic-profiles: same-repo relative directory requirement inheritance, two-level skill file filtering (include/exclude globs in agent-skill.json and requires.skills), idempotent profile install --replace --resolve and profile sync [\u003cname\u003e|--all], semver tool release compatibility and skillcheck production guards, and native curator run fallback via curator-runtimes.\n\n## 2. Terminology \u0026 Normative Invariants\n- A directory-addressed requirement in requires.contexts, requires.skills, or requires.mcp that omits git and revision/tag/range (or specifies self) MUST inherit the enclosing package git source and resolved commit SHA.\n- Skill file selection MUST support ** recursive globs and merge producer agent-skill.json files with consumer requires.skills.\u003cname\u003e files.\n- internal/skillcheck MUST enforce broken relative reference checks, SKILL.md context size budgets (8 KB warning / 24 KB error), hidden Unicode \u0026 secret scanning, and script executable/shebang checks without requiring shell-shim boilerplate prose.\n\n## 3. State Machine \u0026 Data Model\n- Profile install with --replace (--force) transitions an existing named profile lock in-place and with --resolve repairs bound managed homes.\n- Profile sync [\u003cname\u003e|--all] advances commit-pinned git profiles to remote HEAD (or --revision), updates locks, and repairs bound managed homes.\n\n## 4. Protocol / Wire / CLI / Config Contract\n- agent-context.json schema \u003e= 2 accepts files / include / exclude on requires.skills.\u003cname\u003e and same-repo directory-only entries across requires.contexts, requires.skills, and requires.mcp.\n- agent-skill.json schema \u003e= 2 accepts files: {include, exclude} and top-level include / exclude.\n- curator run \u003cenv-id\u003e falls back to in-process envprofile.Resolve + curator-runtimes fragment decoding when no external curator-run binary is installed.\n\n## 5. Security \u0026 Access Control Considerations\n- Hidden bidi/zero-width/tag Unicode characters and hardcoded private keys or API tokens in materialized skill files MUST fail skillcheck with error severity.\n- Hard runtime/build root exclusions and path-traversal guards remain enforced on all producer and consumer file selections.\n\n## 6. Verification \u0026 Conformance Matrix\n- Verified by unit and -race suites across internal/contextpkg, internal/contextresolve, internal/whitelist, internal/skillspec, internal/skillcheck, internal/codexskillcheck, internal/envregistry, internal/envprofile, internal/harnessboundary, and cmd/curator.\n\n---\n\n### `SPEC-004` — SPEC-01: Context Manifests, Same-Repo Relative Composition \u0026 Deterministic Closure Graph (AR-CTX-001..008)\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_pq5r2tycztxi3653qifdr5qroi`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Supports Downstream:** `REG-001`\n\n## 1. Abstract, Scope \u0026 Non-Goals\nGoverns agent-context.json (schemas 1..5), deterministic weight-ordered DAG closure resolution, and same-repo relative directory inheritance.\n## 2. Normative Rule Inventory (decided)\n- AR-CTX-001 (decided): A root or layer manifest MUST declare schema_version, name, version, context.modules, and requires.{contexts,skills,mcp}.\n- AR-CTX-002 (decided): Same-Repo Relative Resolution — when a requirement in requires.{contexts,skills,mcp} specifies directory and omits git/revision/tag/range, Archon MUST inherit the parent package git source URL and resolved 40-character commit SHA.\n- AR-CTX-003 (decided): Precedence \u0026 Lock — composed context modules MUST be ordered by weight (winner=higher-weight, placement=winner-last) and bound to a canonical SHA-256 lock digest.\n## 3. Maturity: live-verified.\n\n---\n\n### `SPEC-005` — SPEC-02: Skill Packaging, Two-Level Include/Exclude Filtering \u0026 4 Production Security Guards (AR-SKIL-001..010)\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_aab3gfozxwa6577ilpc332wu5q`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Supports Downstream:** `REG-001`, `CONF-001`\n\n## 1. Abstract \u0026 Scope\nGoverns agent-skill.json (schemas 1..9), two-level file selection (producer agent-skill.json files.{include,exclude} merged with consumer requires.skills.\u003cname\u003e.files.{include,exclude} supporting ** globs), and static skillcheck security/budget validation.\n## 2. Normative Rule Inventory (decided)\n- AR-SKIL-001 (decided): Materialization MUST copy only effective ContextFiles after intersecting producer and consumer include/exclude globs.\n- AR-SKIL-002 (decided): Broken Relative Reference Guard (skill.broken_relative_reference) — every relative link or path in SKILL.md MUST resolve to an included file in ContextFiles.\n- AR-SKIL-003 (decided): Context Budget Guard — SKILL.md \u003e 8 KiB emits skill.skill_md_size_warning; \u003e 24 KiB fails with skill.skill_md_size_exceeded.\n- AR-SKIL-004 (decided): Prompt-Injection \u0026 Secret Scanner — any bidi/zero-width/tag Unicode character fails with skill.hidden_unicode_injection; hardcoded private keys or API tokens fail with skill.secret_detected.\n- AR-SKIL-005 (decided): Script Shebang \u0026 Executable Bit — scripts under scripts/ MUST carry a #! shebang and 0111 executable bit.\n## 3. Maturity: live-verified.\n\n---\n\n### `SPEC-006` — SPEC-03: Managed-Home Isolation, Credential Passthrough \u0026 Environment Resolution (AR-ENV-001..009)\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_hrsah5e43mnbucvjwyxavhno6e`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Supports Downstream:** `CONF-001`\n\n## 1. Abstract \u0026 Scope\nGoverns isolated per-profile managed homes (~/.archon/environments/\u003cprofile\u003e/\u003charness\u003e), atomic staging, credential symlink/file passthrough, MCP config projection, and one-command profile sync.\n## 2. Normative Rule Inventory (decided)\n- AR-ENV-001 (decided): Environment resolution MUST materialize root context (CLAUDE.md/GEMINI.md/AGENTS.md), filtered skills, and MCP declarations atomically without leaking forbidden credential env vars into MCP processes.\n- AR-ENV-002 (decided): Directory-level credential symlink passthrough MUST be used for harnesses that refresh OAuth tokens via atomic temp-file rename (e.g. Kimi Code credentials/).\n- AR-ENV-003 (decided): archon profile install --replace --resolve and archon profile sync MUST atomically update profile locks and re-resolve all bound environments in one invocation.\n## 3. Maturity: live-verified.\n\n---\n\n### `SPEC-007` — SPEC-04: 3-Facet Modular Agent Plugins in archon-pantheon \u0026 Native In-Process Launch (AR-PANT-001..007)\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_si3vplratepm6b63bk7ywr6sr4`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Supports Downstream:** `CONF-001`\n\n## 1. Abstract \u0026 Scope\nConsolidates all vendor-agent specifics (claude, codex, agy, kimi, gemini, cursor, windsurf, opencode, pi, qwen, muse) into modular plugins in archon-pantheon exposing 3 facets: ManagedHome/HarnessAPI, System/Launch/ModelCatalog, and SessionDriver.\n## 2. Normative Rule Inventory (decided)\n- AR-PANT-001 (decided): Every agent plugin MUST live in archon-pantheon/pkg/agentic/systems/\u003cagent\u003e and own its ManagedHomeSpec, CLI launch/permission mapping (safe/standard/yolo), semver release range capability, and wire SessionDriver.\n- AR-PANT-002 (decided): archon run MUST execute launches in-process via archon-pantheon without external launcher binary dependencies.\n## 3. Maturity: live-verified.\n\n---\n\n### `SPEC-261126-4xqg5h` — SPEC-1: curator-runtimes fork, config-driven models/reasonings, and Antigravity E2E launch\n\n- **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_hjnp7cvt5xo5c5qnbsna7zowna`\n- **Grounded On Premises:** `AXIOM-261126-39atr4`\n- **Supports Downstream:** `ADR-261126-8suw22`\n- **Pinned Operational Work:** `DELIVERABLE-261126-9ribhl` (release/staged), `DELIVERABLE-261126-n27ccv` (release/staged), `DELIVERABLE-261126-tbdj71` (release/staged), `DELIVERABLE-261126-zqwyfn` (release/staged), `EPIC-261126-x4soqv` (taskboard/shipped)\n\n1. Fork relux-works/skill-agents-management to relux-works/curator-runtimes (module github.com/relux-works/curator-runtimes), drop legacy .task-board/, bind to Curator Axiloom project.\n2. Support lightweight config-driven declaration of available harnesses, models, and reasoning levels (runtimes.toml / models.toml) without needing hardcoded vendor-table edits for new models or reasoning levels.\n3. End-to-end Antigravity (agy) launch with Gemini 4 Neon (xhigh) across curator, curator-runtimes, and curator-agent-launcher (curator-run): remove brittle exact-patch 1.5.16 refusal blocking agy 1.5.18+, support --model and --effort, wire curator-agent-launcher onto curator-runtimes, and verify live curator run launch.\n\n---\n\n## 4. SSOT Machine-Readable Registries \u0026 Schemas\n\n### `REG-001` — REG-001: Archon Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes \u0026 Capability Matrix\n\n- **Type:** `registry` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `rev_mlful5xmthz6jqb6j33jg44zfi`\n- **Grounded On Premises:** `SPEC-004`, `SPEC-005`\n\nAuthoritative schema and diagnostic registry for Archon profiles, skills, capabilities (network, filesystem, exec, secrets, env_read), and CCJ-1 content-addressed skill integrity (curator.skill-integrity/1).\n\n---\n\n## 5. Executable Conformance Suites \u0026 Vector Matrices\n\n### `CONF-001` — CONF-001: Archon Security, Boundary, Skill-Integrity \u0026 Race-Enabled Conformance Suite\n\n- **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `rev_jeqsxbqi5gu625uh6pji5o5mmm`\n- **Grounded On Premises:** `SPEC-005`, `SPEC-006`, `SPEC-007`\n\nVerification suite covering contextpkg, contextresolve, whitelist ** glob filtering, skillcheck 4 production guards (broken references, 8KB/24KB budgets, hidden Unicode/secret injection, script +x/shebang), skillintegrity SHA-256 verification, and harnessboundary pure-import checks.\n\n---\n\n## 6. Architectural Decision Records \u0026 RFCs\n\n### `ADR-261126-8suw22` — ADR-1: Semver release ranges, unified agy policy + --effort, and catalog.toml wiring\n\n- **Type:** `adr` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `rev_v4utkkg6byjnnh7umfksfgqtm4`\n- **Grounded On Premises:** `SPEC-261126-4xqg5h`\n\nCode inspection of curator-runtimes and curator-agent-launcher found three root gaps:\n1. ReleaseCapability in pkg/agentic/system.go only checks exact string equality, breaking yolo and managed launches on every patch release (e.g. agy 1.5.16 -\u003e 1.5.18). Fix: extend ReleaseCapability with optional MinRelease / MaxReleaseExclusive semver bounds (backward-compatible with exact Release rows), and remove duplicated release checks in agy/args.go so agy/policy.go is the single source of truth (supporting 1.5.16 \u003c= v \u003c 2.0.0).\n2. agy 1.5.18 supports --effort (low|medium|high|xhigh|max) alongside per-effort model IDs (gemini-4-neon-xhigh). Upgrade agy Capabilities.EffortTransport to EffortTransportArgv and emit --effort when req.Effort is non-empty (leaving effort-none rows like gemini-4-neon-xhigh unchanged).\n3. runtimecatalog.LoadModelCatalog (~/.curator/catalog.toml) already exists in curator-runtimes for lightweight config-driven models/reasonings, but curator-agent-launcher never loads or applies it when constructing the vendor registry. Wire LoadModelCatalog + Apply into curator-agent-launcher.\n\n---\n\n"
+}
