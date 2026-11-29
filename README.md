@@ -12,3 +12,10 @@ Static landing page for **[Archon](https://github.com/relux-works/archon)** (`ar
 - **Archon Pantheon (`archon-pantheon`):** [https://github.com/relux-works/archon-pantheon](https://github.com/relux-works/archon-pantheon)
 - **Archon Sanctuary (`archon-sanctuary`):** [https://github.com/relux-works/archon-sanctuary](https://github.com/relux-works/archon-sanctuary)
 - **Agentic Profiles (`agentic-profiles`):** [https://github.com/relux-works/agentic-profiles](https://github.com/relux-works/agentic-profiles)
+
+## Shared UI Toolkit & Local Serving
+
+- `site/app.js`, `site/styles.css` and `site/webkit/*` (zero-build ES modules + `webkit.css`) are synced from [`relux-ui-webkit`](https://github.com/relux-works/relux-ui-webkit) by `axiloom-spec-sync` (`--sync-assets=true`, the default). Do not edit them here; change the toolkit and re-sync.
+- `site/index.html` loads `./webkit/webkit.css` before `./styles.css` and loads `./app.js` as `<script type="module">`.
+- `go.mod` resolves `github.com/relux-works/relux-ui-webkit` from the sibling checkout `../relux-ui-webkit`.
+- `make docker-up` serves `./site` read-only at `http://127.0.0.1:8091` through a bind mount (`./site:/usr/share/nginx/html:ro`). On Colima the repository path must be listed under `mounts` in the VM profile (`~/.colima/<profile>/colima.yaml`); otherwise the container sees an empty directory and `/` returns 403.
