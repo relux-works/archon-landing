@@ -1,4 +1,4 @@
-# Archon — Unified Compiled Specification
+# Haligward — Unified Compiled Specification
 
 - **Project ID:** `proj_l55wt34i7pombcantpkdyridpy`
 - **Journal Sequence (`as_of_seq`):** `#213`
@@ -16,12 +16,12 @@
   - [`SPEC-004` — SPEC-01: Context Manifests, Same-Repo Relative Composition & Deterministic Closure Graph (AR-CTX-001..008)](#spec-004)
   - [`SPEC-005` — SPEC-02: Skill Packaging, Two-Level Include/Exclude Filtering & 4 Production Security Guards (AR-SKIL-001..010)](#spec-005)
   - [`SPEC-006` — SPEC-03: Managed-Home Isolation, Credential Passthrough & Environment Resolution (AR-ENV-001..009)](#spec-006)
-  - [`SPEC-007` — SPEC-04: 3-Facet Modular Agent Plugins in archon-pantheon & Native In-Process Launch (AR-PANT-001..007)](#spec-007)
+  - [`SPEC-007` — SPEC-04: 3-Facet Modular Agent Plugins in haligward-pantheon & Native In-Process Launch (AR-PANT-001..007)](#spec-007)
   - [`SPEC-261126-4xqg5h` — SPEC-1: curator-runtimes fork, config-driven models/reasonings, and Antigravity E2E launch](#spec-261126-4xqg5h)
 - **4. SSOT Machine-Readable Registries & Schemas**
-  - [`REG-001` — REG-001: Archon Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes & Capability Matrix](#reg-001)
+  - [`REG-001` — REG-001: Haligward Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes & Capability Matrix](#reg-001)
 - **5. Executable Conformance Suites & Vector Matrices**
-  - [`CONF-001` — CONF-001: Archon Security, Boundary, Skill-Integrity & Race-Enabled Conformance Suite](#conf-001)
+  - [`CONF-001` — CONF-001: Haligward Security, Boundary, Skill-Integrity & Race-Enabled Conformance Suite](#conf-001)
 - **6. Architectural Decision Records & RFCs**
   - [`ADR-261126-8suw22` — ADR-1: Semver release ranges, unified agy policy + --effort, and catalog.toml wiring](#adr-261126-8suw22)
 
@@ -111,7 +111,7 @@ This specification defines the Curator RSI improvements across relux-works/curat
 Governs agent-context.json (schemas 1..5), deterministic weight-ordered DAG closure resolution, and same-repo relative directory inheritance.
 ## 2. Normative Rule Inventory (decided)
 - AR-CTX-001 (decided): A root or layer manifest MUST declare schema_version, name, version, context.modules, and requires.{contexts,skills,mcp}.
-- AR-CTX-002 (decided): Same-Repo Relative Resolution — when a requirement in requires.{contexts,skills,mcp} specifies directory and omits git/revision/tag/range, Archon MUST inherit the parent package git source URL and resolved 40-character commit SHA.
+- AR-CTX-002 (decided): Same-Repo Relative Resolution — when a requirement in requires.{contexts,skills,mcp} specifies directory and omits git/revision/tag/range, Haligward MUST inherit the parent package git source URL and resolved 40-character commit SHA.
 - AR-CTX-003 (decided): Precedence & Lock — composed context modules MUST be ordered by weight (winner=higher-weight, placement=winner-last) and bound to a canonical SHA-256 lock digest.
 ## 3. Maturity: live-verified.
 
@@ -142,26 +142,26 @@ Governs agent-skill.json (schemas 1..9), two-level file selection (producer agen
 - **Supports Downstream:** `CONF-001`
 
 ## 1. Abstract & Scope
-Governs isolated per-profile managed homes (~/.archon/environments/<profile>/<harness>), atomic staging, credential symlink/file passthrough, MCP config projection, and one-command profile sync.
+Governs isolated per-profile managed homes (~/.haligward/environments/<profile>/<harness>), atomic staging, credential symlink/file passthrough, MCP config projection, and one-command profile sync.
 ## 2. Normative Rule Inventory (decided)
 - AR-ENV-001 (decided): Environment resolution MUST materialize root context (CLAUDE.md/GEMINI.md/AGENTS.md), filtered skills, and MCP declarations atomically without leaking forbidden credential env vars into MCP processes.
 - AR-ENV-002 (decided): Directory-level credential symlink passthrough MUST be used for harnesses that refresh OAuth tokens via atomic temp-file rename (e.g. Kimi Code credentials/).
-- AR-ENV-003 (decided): archon profile install --replace --resolve and archon profile sync MUST atomically update profile locks and re-resolve all bound environments in one invocation.
+- AR-ENV-003 (decided): haligward profile install --replace --resolve and haligward profile sync MUST atomically update profile locks and re-resolve all bound environments in one invocation.
 ## 3. Maturity: live-verified.
 
 ---
 
-### `SPEC-007` — SPEC-04: 3-Facet Modular Agent Plugins in archon-pantheon & Native In-Process Launch (AR-PANT-001..007)
+### `SPEC-007` — SPEC-04: 3-Facet Modular Agent Plugins in haligward-pantheon & Native In-Process Launch (AR-PANT-001..007)
 
 - **Type:** `spec` · **State:** `accepted` · **Support:** `supported` · **Depth:** `1` · **Revision:** `rev_si3vplratepm6b63bk7ywr6sr4`
 - **Grounded On Premises:** `AXIOM-261126-39atr4`
 - **Supports Downstream:** `CONF-001`
 
 ## 1. Abstract & Scope
-Consolidates all vendor-agent specifics (claude, codex, agy, kimi, gemini, cursor, windsurf, opencode, pi, qwen, muse) into modular plugins in archon-pantheon exposing 3 facets: ManagedHome/HarnessAPI, System/Launch/ModelCatalog, and SessionDriver.
+Consolidates all vendor-agent specifics (claude, codex, agy, kimi, gemini, cursor, windsurf, opencode, pi, qwen, muse) into modular plugins in haligward-pantheon exposing 3 facets: ManagedHome/HarnessAPI, System/Launch/ModelCatalog, and SessionDriver.
 ## 2. Normative Rule Inventory (decided)
-- AR-PANT-001 (decided): Every agent plugin MUST live in archon-pantheon/pkg/agentic/systems/<agent> and own its ManagedHomeSpec, CLI launch/permission mapping (safe/standard/yolo), semver release range capability, and wire SessionDriver.
-- AR-PANT-002 (decided): archon run MUST execute launches in-process via archon-pantheon without external launcher binary dependencies.
+- AR-PANT-001 (decided): Every agent plugin MUST live in haligward-pantheon/pkg/agentic/systems/<agent> and own its ManagedHomeSpec, CLI launch/permission mapping (safe/standard/yolo), semver release range capability, and wire SessionDriver.
+- AR-PANT-002 (decided): haligward run MUST execute launches in-process via haligward-pantheon without external launcher binary dependencies.
 ## 3. Maturity: live-verified.
 
 ---
@@ -181,18 +181,18 @@ Consolidates all vendor-agent specifics (claude, codex, agy, kimi, gemini, curso
 
 ## 4. SSOT Machine-Readable Registries & Schemas
 
-### `REG-001` — REG-001: Archon Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes & Capability Matrix
+### `REG-001` — REG-001: Haligward Manifest Schemas (agent-context v1..5, agent-skill v1..9), Diagnostic Codes & Capability Matrix
 
 - **Type:** `registry` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `rev_mlful5xmthz6jqb6j33jg44zfi`
 - **Grounded On Premises:** `SPEC-004`, `SPEC-005`
 
-Authoritative schema and diagnostic registry for Archon profiles, skills, capabilities (network, filesystem, exec, secrets, env_read), and CCJ-1 content-addressed skill integrity (curator.skill-integrity/1).
+Authoritative schema and diagnostic registry for Haligward profiles, skills, capabilities (network, filesystem, exec, secrets, env_read), and CCJ-1 content-addressed skill integrity (curator.skill-integrity/1).
 
 ---
 
 ## 5. Executable Conformance Suites & Vector Matrices
 
-### `CONF-001` — CONF-001: Archon Security, Boundary, Skill-Integrity & Race-Enabled Conformance Suite
+### `CONF-001` — CONF-001: Haligward Security, Boundary, Skill-Integrity & Race-Enabled Conformance Suite
 
 - **Type:** `conformance` · **State:** `accepted` · **Support:** `supported` · **Depth:** `2` · **Revision:** `rev_jeqsxbqi5gu625uh6pji5o5mmm`
 - **Grounded On Premises:** `SPEC-005`, `SPEC-006`, `SPEC-007`

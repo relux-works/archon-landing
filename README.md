@@ -1,6 +1,6 @@
-# Archon Landing & Live Specification Bridge (`archon-landing`)
+# Haligward Landing & Live Specification Bridge (`haligward-landing`)
 
-Static landing page for **[Archon](https://github.com/relux-works/archon)** (`archon`, `archon-pantheon`, `archon-sanctuary`) paired with `axiloom-spec-sync` — an HMAC-verified out-of-process Bridge integration that queries Axiloom's `graph.snapshot` and `projects.export_config` APIs for project `archon` (`proj_l55wt34i7pombcantpkdyridpy`) and regenerates:
+Public landing page for **[Haligward](https://github.com/relux-works/haligward)** (`haligward`, `haligward-pantheon`, `haligward-sanctuary`) paired with `axiloom-spec-sync` — an HMAC-verified out-of-process Bridge integration that queries Axiloom's `graph.snapshot` and `projects.export_config` APIs for project `haligward` (`proj_l55wt34i7pombcantpkdyridpy`) and regenerates:
 
 - `site/data/spec-graph.json` (interactive Live Specification Graph)
 - `site/data/compiled-spec.md` (collapsible Full Compiled Specification Document)
@@ -8,10 +8,11 @@ Static landing page for **[Archon](https://github.com/relux-works/archon)** (`ar
 
 ## Ecosystem Repositories
 
-- **Archon Core (`archon`):** [https://github.com/relux-works/archon](https://github.com/relux-works/archon)
-- **Archon Pantheon (`archon-pantheon`):** [https://github.com/relux-works/archon-pantheon](https://github.com/relux-works/archon-pantheon)
-- **Archon Sanctuary (`archon-sanctuary`):** [https://github.com/relux-works/archon-sanctuary](https://github.com/relux-works/archon-sanctuary)
+- **Haligward Core (`haligward`):** [https://github.com/relux-works/haligward](https://github.com/relux-works/haligward)
+- **Haligward Pantheon (`haligward-pantheon`):** [https://github.com/relux-works/haligward-pantheon](https://github.com/relux-works/haligward-pantheon)
+- **Haligward Sanctuary (`haligward-sanctuary`):** [https://github.com/relux-works/haligward-sanctuary](https://github.com/relux-works/haligward-sanctuary)
 - **Agentic Profiles (`agentic-profiles`):** [https://github.com/relux-works/agentic-profiles](https://github.com/relux-works/agentic-profiles)
+- **Haligward Landing (`haligward-landing`):** [https://github.com/relux-works/haligward-landing](https://github.com/relux-works/haligward-landing)
 
 ## Shared UI Toolkit & Local Serving
 

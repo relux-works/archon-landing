@@ -51,12 +51,12 @@
         "SSOT Separation: Prose defines normative invariants; registries/schemas define closed identifiers, wire grammars, and deterministic refusal ordering; test vectors and -race suites verify conformance. An implementation is never the normative oracle."
       ],
       "lifecycle": "Two-Speed Workflow: (1) Fast-track (fixes, small chores, tweaks): 1 command `axiloom start \"...\" --type changeset` or `--type bug` -\u003e `axiloom ship \u003cKEY\u003e --commit \u003csha\u003e`; (2) Architectural / Feature milestone: knowledge (propose \u0026 accept SPEC/ADR supported by axiom) -\u003e taskboard (`axiloom start \"...\" --type story --pin SPEC-XX`, sub-tasks optional) -\u003e release deliverable/train -\u003e `axiloom validate --strict` (0 errors, 0 warnings).",
-      "overview": "Curator ecosystem workspace (curator, curator-runtimes, curator-agent-launcher, agentic-profiles): epistemic knowledge SPECs/ADRs govern multi-repo taskboard execution and release trains.",
+      "overview": "Haligward ecosystem workspace (haligward, haligward-pantheon, haligward-sanctuary, agentic-profiles): epistemic knowledge SPECs/ADRs govern multi-repo taskboard execution and release trains.",
       "project_id": "",
       "rules": [
         "Always run `axiloom guide --with-status` before mutating an unfamiliar area.",
         "Every non-trivial feature, CIP, or architectural change starts as an accepted knowledge SPEC/ADR grounded on an axiom; small fixes/chores may use the fast-track changeset/bug flow.",
-        "Tag multi-repo items with prop.repo (default: curator; e.g. curator-runtimes, curator-agent-launcher, agentic-profiles).",
+        "Tag multi-repo items with prop.repo (default: haligward; e.g. haligward-pantheon, haligward-sanctuary, agentic-profiles).",
         "Never close a story or epic while child tasks are unfinished, and never ship a release_train while gates are unverified.",
         "Before reanchoring, moving, or deleting an active node, transition it to a transform_safe state (e.g. paused) first.",
         "Run `axiloom validate --strict` before finishing work."
@@ -701,7 +701,7 @@
           "purpose": "Operational delivery DAG and containment tree (Algebras B + C): epics, stories, tasks, and bugs pinned to accepted knowledge revisions.",
           "rules": [
             "Follow strict hierarchy: epic -\u003e story -\u003e task | bug.",
-            "Set prop.repo (e.g. curator, skill-agents-management, curator-spec, alexis-curator-profile-registry) on epics/stories/tasks.",
+            "Set prop.repo (e.g. haligward, haligward-pantheon, haligward-sanctuary, haligward-landing) on epics/stories/tasks.",
             "Pin relevant accepted knowledge SPEC revisions so staleness propagation detects upstream design changes.",
             "Close all child tasks before accepting a story, and accept all child stories before shipping an epic.",
             "Land code to GitHub via a signed changeset (CHG-*): git commit -S -\u003e git verify-commit HEAD -\u003e move signed -\u003e git push -\u003e verify on GitHub -\u003e move verified.",
@@ -742,53 +742,53 @@
             "actions": [
               {
                 "as": "train",
-                "create_title": "Release Train [{{prop.repo|curator}}] (auto-opened)",
+                "create_title": "Release Train [{{prop.repo|haligward}}] (auto-opened)",
                 "dim": "release",
                 "op": "ensure_singleton",
                 "props": {
                   "channel": "alpha",
-                  "repo": "{{prop.repo|curator}}",
+                  "repo": "{{prop.repo|haligward}}",
                   "version": "next"
                 },
                 "type": "release_train",
-                "where": "satisfiesAll(inSet(release.state, [\"planned\", \"freeze\"]), equals(release.props.repo, \"{{prop.repo|curator}}\"))"
+                "where": "satisfiesAll(inSet(release.state, [\"planned\", \"freeze\"]), equals(release.props.repo, \"{{prop.repo|haligward}}\"))"
               },
               {
-                "create_title": "Full test suites (-race) \u0026 go vet [{{prop.repo|curator}}]",
+                "create_title": "Full test suites (-race) \u0026 go vet [{{prop.repo|haligward}}]",
                 "dedup_by_title": true,
                 "dim": "release",
                 "op": "ensure_child",
                 "parent": "$train",
                 "props": {
                   "gate_kind": "race_tests",
-                  "owner": "alexis",
-                  "repo": "{{prop.repo|curator}}"
+                  "owner": "maintainer",
+                  "repo": "{{prop.repo|haligward}}"
                 },
                 "type": "release_gate"
               },
               {
-                "create_title": "Graph validate --strict (0/0) [{{prop.repo|curator}}]",
+                "create_title": "Graph validate --strict (0/0) [{{prop.repo|haligward}}]",
                 "dedup_by_title": true,
                 "dim": "release",
                 "op": "ensure_child",
                 "parent": "$train",
                 "props": {
                   "gate_kind": "validate_strict",
-                  "owner": "alexis",
-                  "repo": "{{prop.repo|curator}}"
+                  "owner": "maintainer",
+                  "repo": "{{prop.repo|haligward}}"
                 },
                 "type": "release_gate"
               },
               {
-                "create_title": "Signed commits \u0026 tag verified [{{prop.repo|curator}}]",
+                "create_title": "Signed commits \u0026 tag verified [{{prop.repo|haligward}}]",
                 "dedup_by_title": true,
                 "dim": "release",
                 "op": "ensure_child",
                 "parent": "$train",
                 "props": {
                   "gate_kind": "signed_commits",
-                  "owner": "alexis",
-                  "repo": "{{prop.repo|curator}}"
+                  "owner": "maintainer",
+                  "repo": "{{prop.repo|haligward}}"
                 },
                 "type": "release_gate"
               },
@@ -800,7 +800,7 @@
                 "parent": "$train",
                 "props": {
                   "artifact_tag": "next",
-                  "repo": "{{prop.repo|curator}}",
+                  "repo": "{{prop.repo|haligward}}",
                   "rollout_pct": 0
                 },
                 "type": "deliverable"

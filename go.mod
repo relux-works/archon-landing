@@ -1,4 +1,4 @@
-module github.com/relux-works/archon-landing
+module github.com/relux-works/haligward-landing
 
 go 1.24.0
 

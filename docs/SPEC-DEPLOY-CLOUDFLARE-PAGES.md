@@ -1,7 +1,7 @@
 # SPEC-LANDING-3: Cloudflare Pages Deployment & Edge Auto-Sync
 
 - **Status:** Accepted
-- **Repository:** `relux-works/axiloom-landing`
+- **Repository:** `relux-works/haligward-landing`
 - **Grounded on:** `SPEC-LANDING-1` (`SPEC-261126-x9ncxp`), `SPEC-LANDING-2` (`SPEC-261126-a1mtsc`)
 
 ## 1. Architecture Fit
@@ -20,28 +20,28 @@ Axiloom (proposals.accept)
 ## 2. Option A — Git-Connected Deployment (Recommended)
 
 1. Open **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-2. Authorize GitHub for organization `relux-works` and select **`relux-works/axiloom-landing`** (private repositories are supported on the Free plan).
+2. Authorize GitHub for organization `relux-works` and select **`relux-works/haligward-landing`** (private repositories are supported on the Free plan).
 3. Configure build settings:
    - **Production branch:** `main`
    - **Framework preset:** `None`
    - **Build command:** *(leave empty)*
    - **Build output directory:** `site`
    - **Root directory:** `/`
-4. Click **Save and Deploy**. Cloudflare publishes the site to `https://axiloom-landing.pages.dev` and automatically creates preview URLs for every PR/branch.
+4. Click **Save and Deploy**. Cloudflare publishes the site to `https://haligward-landing.pages.dev` and automatically creates preview URLs for every PR/branch.
 
 ## 3. Option B — Direct CLI Deployment (`wrangler`)
 
-For manual or CI-driven releases (e.g., triggered by the `repo="axiloom-landing"` release train):
+For manual or CI-driven releases (e.g., triggered by the `repo="haligward-landing"` release train):
 
 ```bash
 # One-time auth
 npx wrangler login
 
 # Create project once (if not Git-connected)
-npx wrangler pages project create axiloom-landing --production-branch main
+npx wrangler pages project create haligward-landing --production-branch main
 
 # Deploy static output directly to edge
-npx wrangler pages deploy site --project-name axiloom-landing
+npx wrangler pages deploy site --project-name haligward-landing
 ```
 
 ## 4. Cache & Headers (`site/_headers`)
@@ -60,13 +60,13 @@ Cloudflare Pages natively enforces `site/_headers` at the edge so synced JSON sn
 
 ## 5. Custom Domain & TLS
 
-1. In Cloudflare Pages project → **Custom domains → Set up a custom domain** (e.g. `axiloom.dev` or `axiloom.relux.works`).
-2. Add the CNAME record pointing to `axiloom-landing.pages.dev` (auto-created when the DNS zone is on Cloudflare).
+1. In Cloudflare Pages project → **Custom domains → Set up a custom domain** (`haligward.relux.works`).
+2. Add the CNAME record pointing to `haligward-landing.pages.dev` (auto-created when the DNS zone is on Cloudflare).
 3. Enforce **Always Use HTTPS** and **Automatic HTTPS Rewrites**.
 
 ## 6. Sync Modes in Production
 
-- **Mode 1 — GitOps (Default, Zero Infra):** `axiloom-spec-sync` updates `site/data/spec-graph.json` and `site/data/config-example.json`; committing & pushing to `main` (under the `axiloom-landing` release train) triggers Cloudflare Pages edge redeploy automatically.
+- **Mode 1 — GitOps (Default, Zero Infra):** `axiloom-spec-sync` updates `site/data/spec-graph.json` and `site/data/config-example.json`; committing & pushing to `main` (under the `haligward-landing` release train) triggers Cloudflare Pages edge redeploy automatically.
 - **Mode 2 — Sub-Second Live Sync (Optional Future Upgrade):** Upload both JSON files from `axiloom-spec-sync` directly to **Cloudflare R2** (or KV) and serve `/data/*.json` via a Pages Function (`functions/data/[file].js`) with fallback to static `site/data/*.json` — zero redeploy needed per spec revision.
 
 ## 7. Verification Checklist

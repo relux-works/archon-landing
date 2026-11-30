@@ -1,7 +1,7 @@
 services:
   landing:
     build: .
-    container_name: archon-landing
+    container_name: haligward-landing
     ports:
       - "127.0.0.1:8091:80"
     volumes:
