@@ -3,19 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Haligward — Multi-Agent Environment Manager, Skill Materializer &amp; Session Sanctuary</title>
-  <meta name="description" content="Haligward manages isolated AI agent environments, deterministic skill materialization, and 24-check security verification. Explore the Agent-Facing API with haligward q and haligward-configurator, plus Haligward Sanctuary supervised hosting." />
-  <meta property="og:title" content="Haligward — Multi-Agent Environment Manager, Skill Materializer &amp; Session Sanctuary" />
-  <meta property="og:description" content="Haligward manages isolated AI agent environments, deterministic skill materialization, and 24-check security verification. Explore the Agent-Facing API with haligward q and haligward-configurator, plus Haligward Sanctuary supervised hosting." />
+  <title>Haligward — Isolated AI Agent Environments &amp; Supervised Sessions</title>
+  <meta name="description" content="Haligward composes portable agent profiles into isolated managed homes. Pantheon validates launches; Sanctuary supervises sessions with native Go PTY or tmux." />
+  <meta property="og:title" content="Haligward — Agent Environments, Runtimes &amp; Sessions" />
+  <meta property="og:description" content="Portable profiles, isolated managed homes, validated runtime launches, and supervised sessions. Inspect Haligward Core, Pantheon, and Sanctuary with native PTY or tmux." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Haligward" />
+  <meta property="og:url" content="https://haligward-landing.pages.dev/" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Haligward — Multi-Agent Environment Manager, Skill Materializer &amp; Session Sanctuary" />
-  <meta name="twitter:description" content="Haligward manages isolated AI agent environments, deterministic skill materialization, and 24-check security verification. Explore the Agent-Facing API with haligward q and haligward-configurator, plus Haligward Sanctuary supervised hosting." />
+  <meta name="twitter:title" content="Haligward — Agent Environments, Runtimes &amp; Sessions" />
+  <meta name="twitter:description" content="Isolate agent homes, compose verifiable profiles, and supervise sessions with Sanctuary's native Go PTY or tmux backend." />
+  <link rel="canonical" href="https://haligward-landing.pages.dev/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Haligward",
+    "url": "https://github.com/relux-works/haligward",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Portable profile composition and isolated managed homes for AI coding agents, with runtime plugins from Pantheon and supervised sessions from Sanctuary."
+  }
+  </script>
   <link rel="stylesheet" href="./webkit/webkit.css" />
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./haligward.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="loom-bg" aria-hidden="true"></div>
 
   <header class="site-header">
@@ -37,12 +51,13 @@
         <span class="brand-name">haligward</span>
       </a>
 
-      <nav class="nav-links">
-        <a href="#ecosystem">Triad Stack</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#ecosystem">Architecture</a>
+        <a href="#architecture">Core &amp; Profiles</a>
+        <a href="#automation">Sanctuary</a>
         <a href="#live-graph">Live Spec Graph</a>
         <a href="#live-config">Live Config</a>
-        <a href="#architecture">Security &amp; Profiles</a>
-        <a href="#automation">Sanctuary Host</a>
+        <a href="#companions">Ecosystem</a>
       </nav>
 
       <div class="header-actions">
@@ -58,40 +73,29 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="container hero-inner">
         <div class="eyebrow">
-          <span class="badge badge-cyan">Sovereign Agent Fleet Stack</span>
-          <span>Haligward · Pantheon · Sanctuary · auto-synced from Axiloom</span>
+          <span class="badge badge-cyan">Haligward · AI coding agent infrastructure</span>
+          <span>Profiles → runtimes → supervised sessions</span>
         </div>
-
-        <h1>
-          Haligward: command <span class="grad-text">isolated AI agent environments</span> with cryptographic rigor.
-        </h1>
-
-        <p class="hero-sub">
-          <strong>Haligward</strong> provisions hermetic per-role environments across Claude Code, Codex, Gemini, and
-          Antigravity — verifying skills with 24 static security gates, composing weighted profiles in a single commit,
-          and supervising autonomous sessions inside <strong>Haligward Sanctuary</strong>.
-        </p>
-
+        <h1>Haligward: multiple coding agents.<br /><span class="grad-text">Separate homes. Explicit boundaries.</span></h1>
+        <p class="hero-sub"><strong>Haligward</strong> keeps role context, harness configuration, and credential-store choices out of a shared global setup. Core composes portable profiles; Pantheon validates runtime launches; Sanctuary supervises sessions through a native Go PTY or <code>tmux</code>.</p>
+        <p class="harness-line">Managed homes for <strong>Claude Code · Codex · Antigravity · OpenCode · Pi</strong></p>
         <div class="hero-ctas">
-          <a class="btn btn-primary" href="#ecosystem">Explore Triad Architecture</a>
-          <a class="btn btn-ghost" href="#live-graph">Live Spec Graph ↓</a>
-          <a class="btn btn-ghost" href="https://github.com/relux-works/haligward" target="_blank" rel="noopener noreferrer">
-            GitHub →
-          </a>
+          <a class="btn btn-primary" href="#ecosystem">Inspect the architecture ↓</a>
+          <a class="btn btn-ghost" href="#backend-comparison">Compare PTY backends</a>
+          <a class="btn btn-ghost" href="https://github.com/relux-works/haligward" target="_blank" rel="noopener noreferrer">Read the source ↗</a>
         </div>
-
         <div class="metrics-wrap">
           <div class="metrics-caption">
             <span class="metrics-caption-left">
               <span class="pulse-dot"></span>
-              <span><strong>Live specification metrics from the Haligward Axiloom board</strong> — auto-synced via <code>axiloom-spec-sync</code></span>
+              <span><strong>Published Haligward specification snapshot</strong> — auto-synced via <code>axiloom-spec-sync</code></span>
             </span>
             <span class="metrics-caption-right mono">
-              <span id="hero-provenance">verified via spec-graph.json</span>
+              <span id="hero-provenance">Loading spec-graph.json</span>
               <a href="#live-graph" class="metrics-verify">Inspect ↓</a>
             </span>
           </div>
@@ -109,7 +113,7 @@
               <strong class="metric-value" id="stat-edges">—</strong>
             </div>
             <div class="metric-card">
-              <span class="metric-label">Grounded Work</span>
+              <span class="metric-label">Linked Work / Context</span>
               <strong class="metric-value" id="stat-work">—</strong>
             </div>
             <div class="metric-card">
@@ -121,100 +125,229 @@
       </div>
     </section>
 
-    <section class="section" id="ecosystem">
+    <section class="section" id="ecosystem" aria-labelledby="stack-title">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Modular Triad Architecture · Haligward + Pantheon + Sanctuary</span>
-            <h2>Strict boundary separation: Manager, Runtime Pantheon &amp; Session Sanctuary</h2>
-            <p class="section-desc">
-              Every agent runtime runs inside an isolated managed home under <code>~/.haligward/environments/&lt;env&gt;/&lt;runtime&gt;</code>
-              with content-addressed skill materialization, 24 static security analyzers, and supervised PTY/headless orchestration.
-            </p>
+        <div class="section-head"><div>
+          <span class="section-kicker">Architecture · three responsibilities</span>
+          <h2 id="stack-title">Environment setup, runtime launch, and session custody have different boundaries.</h2>
+          <p class="section-desc">Core resolves the agent's home and context. Pantheon decides how the agent can launch. Sanctuary keeps the session supervised. Separate companion services provide leases, directory views, and identity contracts.</p>
+        </div></div>
+        <div class="architecture-grid">
+          <figure class="stack-figure">
+            <svg class="stack-diagram" viewBox="0 0 400 830" role="img" aria-labelledby="stack-svg-title stack-svg-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="stack-svg-title">Haligward architecture and companion service boundaries</title>
+              <desc id="stack-svg-desc">Core composes profiles and managed homes. Pantheon validates runtime launches. Sanctuary supervises sessions using native PTY or tmux, host.sock wait, and remote mTLS attach. Dashed lines mark separate companion service contracts, not mandatory dependencies.</desc>
+              <defs><marker id="stack-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#38bdf8" /></marker></defs>
+              <rect class="stack-core" x="16" y="16" width="368" height="112" rx="14" />
+              <text class="stack-title" x="36" y="48">Haligward Core</text>
+              <text x="36" y="78">Profiles → composed root context</text>
+              <text x="36" y="104">Managed homes · credential stores</text>
+              <path class="stack-arrow" d="M200 128V170" />
+              <rect class="stack-runtime" x="16" y="180" width="368" height="112" rx="14" />
+              <text class="stack-title" x="36" y="212">Haligward Pantheon</text>
+              <text x="36" y="242">ManagedHome · Launch · SessionDriver</text>
+              <text x="36" y="268">Plugins · models · launch admissibility</text>
+              <path class="stack-arrow" d="M200 292V334" />
+              <rect class="stack-session" x="16" y="344" width="368" height="224" rx="14" />
+              <text class="stack-title" x="36" y="378">Haligward Sanctuary</text>
+              <text x="36" y="410">InteractiveBackend</text>
+              <text class="stack-accent" x="36" y="438">native Go PTY | tmux</text>
+              <text x="36" y="474">host.sock → Tier-1 wait + ACK</text>
+              <text x="36" y="506">Local socket attach · PeerUID</text>
+              <text x="36" y="538">Remote attach · mTLS 1.3 + Ed25519</text>
+              <path class="stack-optional" d="M200 568V616" />
+              <text class="stack-label" x="218" y="599">Separate service contracts</text>
+              <rect class="stack-companions" x="16" y="626" width="368" height="188" rx="14" />
+              <text class="stack-title" x="36" y="660">Companion services</text>
+              <text x="36" y="700">Lease · durable compute slots</text>
+              <text x="36" y="738">Pulse · desired team topology</text>
+              <text x="36" y="776">SealLink SSO · identity + invites</text>
+            </svg>
+            <figcaption>Solid arrows follow home → launch → session responsibilities. The dashed link marks independent service contracts; companions are not mandatory runtime dependencies.</figcaption>
+          </figure>
+          <div class="stack-notes">
+            <article class="feature-card">
+              <span class="badge badge-violet">01 · environment</span>
+              <h3><a href="https://github.com/relux-works/haligward" target="_blank" rel="noopener noreferrer">Haligward Core ↗</a></h3>
+              <p>Shared dotfiles and role credentials make concurrent agents difficult to separate. Core composes weighted profiles into managed homes and selects a <code>credential_store</code> per harness.</p>
+              <p class="boundary">Command shims still run as the invoking OS user. Managed homes do not replace an OS kernel sandbox.</p>
+            </article>
+            <article class="feature-card">
+              <span class="badge badge-cyan">02 · runtime</span>
+              <h3><a href="https://github.com/relux-works/haligward-pantheon" target="_blank" rel="noopener noreferrer">Haligward Pantheon ↗</a></h3>
+              <p>A harness name alone does not establish whether an agent can launch. The <code>agents-management</code> spawn plane and dependency-validated plugin graph (<code>pkg/plugin</code>) expose <code>ManagedHome</code>, <code>Launch</code>, and <code>SessionDriver</code>; Pantheon checks permission grammars and channel conflicts before spawn, and detects provider rate limits and launch admissibility.</p>
+              <p class="boundary">Pantheon owns runtime and model selection. Task tracking, worktree isolation, and review routing remain outside Pantheon.</p>
+              <details class="technical-details"><summary>Harness and model vocabulary</summary>
+                <p>Harness declarations: <code>claude-code</code>, <code>codex</code>, <code>antigravity</code>, <code>gemini-cli</code>, <code>qwen-code</code>, <code>muse</code>, <code>pi</code>, <code>pi-native</code>. Vendors: <code>anthropic</code>, <code>openai</code>, <code>google</code>, <code>alibaba</code>, <code>local-models</code>.</p>
+                <p>Per-vendor capability rankings and reasoning-effort vocabularies accompany versioned <code>permission-grammar-v1</code> through <code>v3</code>. A declared plugin does not establish host availability.</p>
+              </details>
+            </article>
+            <article class="feature-card">
+              <span class="badge badge-emerald">03 · session</span>
+              <h3><a href="https://github.com/relux-works/haligward-sanctuary" target="_blank" rel="noopener noreferrer">Haligward Sanctuary ↗</a></h3>
+              <p>Background notices can collide with human typing, and stalled streams need supervision. Sanctuary separates notice delivery from prompt input and supports native PTY or <code>tmux</code> interactive hosting.</p>
+              <a class="text-link" href="#automation">Inspect delivery, backends, and access modes ↓</a>
+            </article>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="card-grid-2">
-          <article class="feature-card eco-card">
-            <div class="eco-head">
-              <span class="badge badge-violet">Environment &amp; Profile Manager</span>
-              <a class="eco-repo mono" href="https://github.com/relux-works/haligward" target="_blank" rel="noopener noreferrer">relux-works/haligward ↗</a>
-            </div>
-            <h3>Haligward Core (<code>haligward</code>)</h3>
-            <p>
-              Declarative environment resolution (<code>haligward env resolve</code>), single-commit profile composition
-              with <code>curator-root-context-v2</code> lock headers, <code>go-v1</code> skill materialization with
-              24-check AST security analysis, and one-command <code>haligward profile sync --all</code>.
-            </p>
-            <div class="eco-pills mono"><span>haligward env resolve</span><span>haligward profile sync</span><span>24-Check Skillcheck</span><span>go-v1 Materializer</span></div>
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head"><div>
+          <span class="section-kicker">Core · composition and validation</span>
+          <h2>Role context must stay portable. Package paths must stay inside their boundaries.</h2>
+          <p class="section-desc">Haligward composes profiles deterministically and validates skill packages without executing package code during install. These checks govern composition and managed paths; installed shims retain the invoking user's OS permissions.</p>
+        </div></div>
+        <div class="card-grid-3">
+          <article class="feature-card">
+            <span class="badge badge-violet">Profile composition</span>
+            <h3>Weighted context with drift detection</h3>
+            <p><a href="https://github.com/relux-works/agentic-profiles" target="_blank" rel="noopener noreferrer">Agentic Profiles</a> separates <code>layers/</code>, <code>capabilities/</code>, <code>roles/</code>, and <code>scoped/</code>. Hard per-layer and composed-role size budgets constrain the result.</p>
+            <p><code>curator-root-context-v2</code> headers record <code>winner=higher-weight</code> precedence and SHA-256 locks that detect drift in the composed root context.</p>
           </article>
-
-          <article class="feature-card eco-card">
-            <div class="eco-head">
-              <span class="badge badge-cyan">3-Facet Agent Runtime Harnesses</span>
-              <a class="eco-repo mono" href="https://github.com/relux-works/haligward-pantheon" target="_blank" rel="noopener noreferrer">relux-works/haligward-pantheon ↗</a>
-            </div>
-            <h3>Haligward Pantheon</h3>
-            <p>
-              Unified 3-facet runtime plugin library (<code>ManagedHome</code>, <code>Launch</code>, <code>SessionDriver</code>)
-              supporting Claude Code, Codex, Gemini CLI, and Antigravity without leaking host credentials or polluting
-              <code>$HOME</code>.
-            </p>
-            <div class="eco-pills mono"><span>ManagedHome</span><span>Launch</span><span>SessionDriver</span><span>Claude · Codex · Gemini · AGY</span></div>
+          <article class="feature-card">
+            <span class="badge badge-cyan">Package validation</span>
+            <h3>Refuse unsafe links before install</h3>
+            <p><code>link_safety</code> fails closed on symlinks and untrusted traversal across managed stores and markers.</p>
+            <p><code>haligward skill check</code> validates <code>SKILL.md</code>, <code>agent-skill.json</code> schemas 1–8, execution policies, declared capabilities, relative links, secret and Unicode issues, and executable/shebang rules.</p>
           </article>
-
-          <article class="feature-card eco-card">
-            <div class="eco-head">
-              <span class="badge badge-emerald">Supervised Agent Session Host</span>
-              <a class="eco-repo mono" href="https://github.com/relux-works/haligward-sanctuary" target="_blank" rel="noopener noreferrer">relux-works/haligward-sanctuary ↗</a>
-            </div>
-            <h3>Haligward Sanctuary (<code>haligward-sanctuary</code>)</h3>
-            <p>
-              Autonomous session supervisor with hot-reloadable <code>Auto-Unstuck</code> recovery rules,
-              quiescence-aware <code>GoalChain</code> progression, live <code>headless ↔ interactive</code>
-              <code>SwitchMode</code>, and 3-mode access control (<code>locked | local | remote</code> TLS 1.3 + SSH Ed25519 key pinning).
-            </p>
-            <div class="eco-pills mono"><span>Auto-Unstuck</span><span>GoalChain</span><span>SwitchMode</span><span>TLS 1.3 + SSH Pinning</span></div>
-          </article>
-
-          <article class="feature-card eco-card">
-            <div class="eco-head">
-              <span class="badge badge-amber">4-Tier Composable Role Taxonomy</span>
-              <a class="eco-repo mono" href="https://github.com/relux-works/agentic-profiles" target="_blank" rel="noopener noreferrer">relux-works/agentic-profiles ↗</a>
-            </div>
-            <h3>Agentic Profiles</h3>
-            <p>
-              Strict 4-tier profile architecture (<code>layers/</code>, <code>capabilities/</code>, <code>roles/</code>,
-              <code>scoped/</code>) enforcing <code>&lt;= 15 KB</code> composed role budgets, portable role contracts,
-              and local workspace bindings.
-            </p>
-            <div class="eco-pills mono"><span>layers &lt;= 4KB</span><span>capabilities &lt;= 4KB</span><span>roles &lt;= 15KB</span><span>Single-Commit Inheritance</span></div>
+          <article class="feature-card">
+            <span class="badge badge-amber">Credentials and execution</span>
+            <h3>Choose the store per harness</h3>
+            <p><code>credential_store</code> accepts <code>keychain</code>, <code>file</code>, or <code>native</code>. On macOS, Antigravity's native effective store is <code>keychain</code>.</p>
+            <p class="boundary"><code>execution.mode: verified</code> fails closed without a configured platform verification provider. Portable execution alone supplies no kernel sandbox.</p>
           </article>
         </div>
       </div>
     </section>
 
+    <section class="section" id="agent-dx">
+      <div class="container split-grid">
+        <div>
+          <span class="section-kicker">Discovery · host facts stay on the host</span>
+          <h2>A portable role cannot assume which harnesses or models a machine has.</h2>
+          <p class="section-desc"><code>haligward runtime guide</code> and <code>runtimes()</code> report enabled harnesses, binaries on <code>PATH</code>, allowed models, and tier routing: <code>lead</code>, <code>flagship</code>, <code>heavy</code>, <code>mid</code>, <code>fast</code>.</p>
+          <p class="section-desc">Core resolves Claude Code (<code>claude_code</code>), Codex (<code>codex_cli</code>), Antigravity (<code>antigravity</code>), OpenCode (<code>opencode</code>), and Pi (<code>pi</code>) into separate managed homes. The machine registry also registers <code>kimi_code</code> and <code>muse</code>; availability remains host-specific.</p>
+          <p class="boundary">Both CLIs expose self-describing <code>guide</code>, <code>schema</code>, <code>q</code>, and guarded <code>m</code>. Mutations support <code>--dry-run</code>; destructive unsets require <code>--confirm</code>.</p>
+        </div>
+        <div class="terminal-card">
+          <div class="terminal-bar"><span class="t-dot t-red"></span><span class="t-dot t-amber"></span><span class="t-dot t-green"></span><span class="t-title mono">Discovery commands · no simulated output</span></div>
+          <pre class="terminal-code"><code><span class="t-dim"># 1. Host harnesses, binaries on PATH, and model tiers</span>
+haligward runtime guide
+haligward schema
+haligward q 'runtimes()'
+haligward q 'tiers()'
+
+<span class="t-dim"># 2. Installed profiles, managed homes, and supervised sessions</span>
+haligward q 'profiles()'
+haligward q 'environments()'
+haligward q 'sessions()'
+haligward q 'summary()'
+
+<span class="t-dim"># 3. Machine configuration, credential stores, and posture checks</span>
+haligward-configurator guide
+haligward-configurator schema
+haligward-configurator q 'status()'
+haligward-configurator q 'vocabularies()'
+haligward-configurator q 'credential_stores()'
+haligward-configurator q 'validate()'</code></pre>
+          <p class="terminal-caption">These queries inspect the current machine. The page does not substitute example results for runtime discovery.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="automation" aria-labelledby="sanctuary-title">
+      <div class="container">
+        <div class="section-head"><div>
+          <span class="section-kicker">Sanctuary · session supervision</span>
+          <h2 id="sanctuary-title">A background notice should not overwrite a human's draft.</h2>
+          <p class="section-desc">Sanctuary's primary <code>wait</code> channel delivers notices outside the TUI input box. Interactive hosting uses a pluggable <code>InteractiveBackend</code>: choose the Pure Go native PTY multiplexer or retain an existing <code>tmux</code> workflow.</p>
+        </div></div>
+        <div class="backend-comparison" id="backend-comparison">
+          <div class="backend-heading">
+            <div><span class="section-kicker">InteractiveBackend</span><h3>Choose who owns the terminal.</h3></div>
+            <div class="backend-controls" data-backend-controls hidden aria-label="Interactive backend">
+              <button class="btn btn-ghost" type="button" id="backend-tab-native" data-backend="native">native · Go PTY</button>
+              <button class="btn btn-ghost" type="button" id="backend-tab-tmux" data-backend="tmux">tmux</button>
+            </div>
+          </div>
+          <p class="backend-help">To change Sanctuary's global default, run the command for the chosen backend. Override a single <code>start</code>, <code>switch-mode</code>, or <code>attach</code> with <code>--interactive-backend native|tmux</code>. This comparison changes only the page.</p>
+          <div class="backend-panels">
+            <section class="backend-panel" id="backend-panel-native" aria-labelledby="native-title">
+              <h4 id="native-title">native · Pure Go PTY multiplexer</h4>
+              <pre class="backend-command"><code>haligward-sanctuary features set interactive_backend native</code></pre>
+              <dl class="backend-facts">
+                <div><dt>Terminal owner</dt><dd>Sanctuary owns the PTY directly. No <code>tmux</code> dependency.</dd></div>
+                <div><dt>Scrollback</dt><dd>Default 50,000 lines; configurable from 100 to 500,000 via <code>--scrollback-lines</code> or <code>interactive_scrollback_lines</code>. The buffer grows lazily up to a 16 MiB ring.</dd></div>
+                <div><dt>Scroll mode</dt><dd><code>interactive_scroll_mode=native</code> strips alternate-screen and mouse-tracking escapes: the outer terminal handles wheel/trackpad scrolling, while Up/Down retain prompt history. <code>passthrough</code> forwards raw application escapes when needed.</dd></div>
+                <div><dt>Detach and resize</dt><dd>Default chord: <kbd>ctrl-] d</kbd>. Set <code>interactive_detach_key</code> or <code>--detach-key</code> to another chord or <code>none</code>. Native attach supports <code>SIGWINCH</code> resize.</dd></div>
+                <div><dt>Attach transport</dt><dd>Local <code>host.sock</code> with PeerUID authentication, or remote mTLS 1.3 with Ed25519 <code>authorized_keys</code> pinning.</dd></div>
+                <div><dt>Tradeoff</dt><dd>Choose native for direct PTY ownership and outer-terminal scrolling. Use <code>passthrough</code> when an application needs its raw terminal escapes; choose <code>tmux</code> when its pane/window management is part of the workflow.</dd></div>
+              </dl>
+            </section>
+            <section class="backend-panel" id="backend-panel-tmux" aria-labelledby="tmux-title">
+              <h4 id="tmux-title">tmux · existing pane and window workflows</h4>
+              <pre class="backend-command"><code>haligward-sanctuary features set interactive_backend tmux</code></pre>
+              <dl class="backend-facts">
+                <div><dt>Terminal owner</dt><dd>The <code>tmux</code> backend fits operators who already standardize on <code>tmux</code> panes, splits, and terminal workflows.</dd></div>
+                <div><dt>Scrollback and scroll mode</dt><dd>Keep the host's <code>tmux</code> scrollback and copy-mode workflow. The native backend's ring-buffer settings and escape filtering describe native PTY behavior, not a shared scroll-mode guarantee.</dd></div>
+                <div><dt>Fallback delivery</dt><dd>When no <code>wait</code> subscriber is connected, the draft guard defers while a human draft or active generation is present, then uses <code>tmux load-buffer</code> and <code>paste-buffer -d -p</code>.</dd></div>
+                <div><dt>Transport and access</dt><dd>Sanctuary retains <code>locked</code>, local Unix-socket, and remote mTLS 1.3 + Ed25519-pinned access modes. Choosing <code>tmux</code> selects the terminal backend, not the access policy.</dd></div>
+                <div><dt>Tradeoff</dt><dd>Keep standard <code>tmux</code> window/pane management around sessions. The host must provide <code>tmux</code>; choose native when that dependency is unnecessary.</dd></div>
+              </dl>
+            </section>
+          </div>
+        </div>
+        <div class="delivery-grid">
+          <article class="feature-card">
+            <span class="badge badge-emerald">Tier 1 · primary</span>
+            <h3>Deliver over the socket, away from the input box</h3>
+            <pre class="backend-command"><code>haligward-sanctuary wait --execution &lt;id&gt; --timeout 30m --format text</code></pre>
+            <p><code>wait</code> subscribes over <code>host.sock</code> to WakeHooks, reminders, and directives. Two-phase <code>WaitDelivery</code> → <code>WaitAck</code> acknowledgment keeps an unacknowledged notice queued after disconnect. The channel never writes into the TUI input box.</p>
+            <p>A timeout exits <code>124</code> without mutating state. Without a connected subscriber, Sanctuary uses the draft-safe fallback below.</p>
+          </article>
+          <article class="feature-card">
+            <span class="badge badge-amber">Tier 2 · fallback</span>
+            <h3>Wait for an empty prompt before pasting</h3>
+            <p>The Empty-Input Draft Guard checks <code>&gt;</code>, <code>❯</code>, and <code>›</code> prompt markers. Sanctuary defers while human draft text or active generation is present.</p>
+            <p>Native delivery uses atomic bracketed paste (<code>\x1b[200~…\x1b[201~</code> + <code>\r</code>); the tmux backend uses <code>load-buffer</code> / <code>paste-buffer -d -p</code>. This fallback depends on prompt-state detection; Tier 1 avoids input-box delivery entirely.</p>
+            <p><code>--urgent</code> moves a notice ahead of queued backlog. <code>--interrupt</code> preempts a runaway headless turn.</p>
+          </article>
+        </div>
+        <details class="supervision-details" open>
+          <summary>Supervision, output custody, and access control</summary>
+          <div class="card-grid-3">
+            <article><h3>Progress after quiescence</h3><p><code>goal set</code>, <code>goal status</code>, and <code>goal advance</code> manage multi-step GoalChains. Progression waits for quiescence. Supervisor WakeHooks default to <code>auto_supervisor_hook: true</code> and <code>Once: false</code>. They repeat on <code>intervention_needed</code>, <code>unstuck</code>, <code>goal_stalled</code>, <code>goal_completed</code>, and <code>quiescent</code>.</p></article>
+            <article><h3>Retain output and recover</h3><p>The runner retains a 69,633-byte backlog with absolute byte-offset reads. Hot-reloadable Auto-Unstuck rules support recovery. Fleet <code>freeze</code> / <code>unfreeze</code> applies <code>SIGSTOP</code> / <code>SIGCONT</code> plus queue hold across sessions.</p></article>
+            <article><h3>Select an access mode</h3><p><code>locked</code>, <code>local</code> (Unix socket), or <code>remote</code> (mTLS 1.3 + SSH Ed25519 <code>authorized_keys</code> pinning) sets the session's access boundary independently of the interactive backend.</p></article>
+          </div>
+        </details>
+      </div>
+    </section>
     <section class="section" id="live-graph">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Live Self-Updating Specification Graph</span>
-            <h2>Every accepted axiom &amp; SPEC — pulled live from Axiloom</h2>
+            <span class="section-kicker">Live specification graph · published snapshot</span>
+            <h2>Trace a specification to its premises and linked work.</h2>
             <p class="section-desc">
-              Whenever a specification lands in Axiloom's <code>knowledge</code> dimension, an HMAC-signed
-              <code>axiloom-hook-sdk</code> bridge hook triggers <code>axiloom-spec-sync</code>, regenerating
-              <code>site/data/spec-graph.json</code> with zero manual edits.
+              Browse the sanitized specification snapshot published by the HMAC-verified Axiloom bridge.
+              Select a node to inspect its premises, dependents, and linked work; use the sequence and timestamp
+              to identify the loaded snapshot. Document counts describe the published graph, not running agents.
             </p>
           </div>
           <div class="sync-meta" id="sync-meta">
-            <span class="mono" id="sync-timestamp">Loading live snapshot…</span>
+            <span class="mono" id="sync-timestamp">Loading published snapshot…</span>
             <button class="btn btn-ghost btn-sm" id="btn-reload" type="button">↻ Reload</button>
           </div>
         </div>
 
+        <noscript><p>JavaScript is required for graph interaction. <a href="./data/compiled-spec.md">Read the compiled specification</a> or <a href="./data/spec-graph.json">open the graph JSON</a>.</p></noscript>
         <div class="graph-shell">
           <div class="graph-toolbar">
-            <div class="filter-group" role="tablist" aria-label="Filter node type">
+            <div class="filter-group" role="group" aria-label="Filter node type">
               <button class="chip active" data-filter="all" type="button">All</button>
               <button class="chip" data-filter="axiom" type="button"><span class="dot dot-axiom"></span>Axioms</button>
               <button class="chip" data-filter="spec" type="button"><span class="dot dot-spec"></span>Specs</button>
@@ -255,7 +388,7 @@
             <div class="compiled-spec-summary-left">
               <span class="badge badge-violet">Unified Specification</span>
               <strong>Full Compiled Specification Document</strong>
-              <span class="compiled-spec-hint">Expand to read or copy the complete specification assembled from the live epistemic graph</span>
+              <span class="compiled-spec-hint">Expand to read or copy the specification assembled from the published graph</span>
             </div>
             <div class="compiled-spec-summary-right mono">
               <span id="compiled-spec-stats">— nodes · — lines</span>
@@ -264,7 +397,7 @@
           </summary>
           <div class="compiled-spec-body">
             <div class="compiled-spec-toolbar">
-              <div class="filter-group" id="compiled-spec-view-tabs" role="tablist" aria-label="Compiled specification view mode">
+              <div class="filter-group" id="compiled-spec-view-tabs" role="group" aria-label="Compiled specification view mode">
                 <button class="chip active" data-spec-view="rendered" type="button">Structured Reader</button>
                 <button class="chip" data-spec-view="markdown" type="button">Raw Markdown (.md)</button>
               </div>
@@ -280,112 +413,29 @@
       </div>
     </section>
 
-    <section class="section" id="architecture">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Hermetic Isolation &amp; 24-Gate Security</span>
-            <h2>Zero host pollution. Deterministic skill &amp; context compilation.</h2>
-            <p class="section-desc">
-              Haligward compiles multi-layer profile trees into verifiable root contexts with SHA-256 lock headers and
-              validates every Go skill binary through 24 AST &amp; binary analyzers before materialization.
-            </p>
-          </div>
-        </div>
-
-        <div class="card-grid-3">
-          <article class="feature-card">
-            <span class="badge badge-amber">Managed Homes</span>
-            <h3>Per-Role Environment Isolation</h3>
-            <p>
-              Each environment resolves into an isolated runtime home under <code>~/.haligward/environments/&lt;env&gt;/&lt;runtime&gt;</code>
-              with dedicated MCP configs, rules, and skill binaries — never mutating global user dotfiles.
-            </p>
-          </article>
-          <article class="feature-card">
-            <span class="badge badge-violet">24-Gate Skillcheck</span>
-            <h3>AST &amp; Binary Security Verification</h3>
-            <p>
-              Every <code>go-v1</code> skill is checked for forbidden network/exec primitives, ambient environment escape,
-              parent-directory traversal, and unmanaged home writes before installation.
-            </p>
-          </article>
-          <article class="feature-card">
-            <span class="badge badge-emerald">Root Context v2</span>
-            <h3>Weighted Single-Commit Composition</h3>
-            <p>
-              Compose <code>layers/</code>, <code>capabilities/</code>, and <code>roles/</code> with deterministic
-              <code>winner=higher-weight</code> precedence, glob file filtering, and drift-detecting SHA-256 locks.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="agent-dx">
-      <div class="container split-grid">
-        <div>
-          <span class="section-kicker">Agent-Facing API &amp; Fleet Synchronization</span>
-          <h2>Install, resolve, and supervise agent roles in seconds</h2>
-          <p class="section-desc">
-            Install a role from <code>agentic-profiles</code> and resolve all bound environments in a single command,
-            or launch supervised autonomous sessions under <code>haligward-sanctuary</code> with dynamic self-guiding contracts.
-          </p>
-          <ul class="check-list">
-            <li>Agent-Facing API: query runtimes with <code>haligward q</code> and discover configuration with <code>haligward-configurator guide</code></li>
-            <li>Single-commit same-repo inheritance without circular SHA pinning</li>
-            <li>One-command <code>haligward profile sync --all</code> across every installed profile &amp; environment</li>
-            <li>Dynamic <code>haligward-sanctuary guide</code> orientation with live GoalChain &amp; access mode contracts</li>
-            <li>Seamless live <code>SwitchMode</code> between headless background execution and interactive PTY takeover</li>
-          </ul>
-        </div>
-
-        <div class="terminal-card">
-          <div class="terminal-bar">
-            <span class="t-dot t-red"></span><span class="t-dot t-amber"></span><span class="t-dot t-green"></span>
-            <span class="t-title mono">haligward · fleet session</span>
-          </div>
-          <pre class="terminal-code"><code><span class="t-prompt">$</span> haligward profile install https://github.com/relux-works/agentic-profiles \
-    --directory roles/cto --as cto --replace --resolve
-<span class="t-emerald">✓ installed</span> profile=cto (curator-root-context-v2 · 11.4 KB)
-<span class="t-cyan">✓ resolved</span>  env=cto runtime=antigravity skills=3
-
-<span class="t-prompt">$</span> haligward q 'runtimes()'
-<span class="t-dim"># Discover available agent runtimes through the Agent-Facing API</span>
-
-<span class="t-prompt">$</span> haligward-configurator guide
-<span class="t-dim"># Discover the environment and profile configuration contract</span>
-
-<span class="t-prompt">$</span> haligward-sanctuary guide
-<span class="t-dim"># Session: cto · mode=interactive · access=local (TLS 1.3 + SSH Ed25519)</span>
-<span class="t-violet">⚡ auto-unstuck:</span> enabled (hot-reloadable rules)
-<span class="t-emerald">→ GoalChain:</span>    quiescence-aware progression active</code></pre>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="live-config">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">Live Config-as-Code Example</span>
-            <h2>Real declarative configuration — exported live from Axiloom</h2>
+            <span class="section-kicker">Live config explorer · sanitized export</span>
+            <h2>Inspect the hooks, schemas, and rules behind the published configuration.</h2>
             <p class="section-desc">
-              Every schema, FSM transition, validation rule, multi-repo reaction, and hook subscription lives as data.
-              A second HMAC hook (<code>action: "sync_config_example"</code>) calls <code>projects.export_config</code>
-              whenever a spec lands and refreshes <code>site/data/config-example.json</code> automatically.
+              Explore the sanitized Axiloom configuration export by hooks, reactions, project guide, or schema.
+              The sequence and timestamp identify the loaded export. Reload fetches the latest published file;
+              this read-only explorer does not edit machine configuration.
             </p>
           </div>
           <div class="sync-meta">
-            <span class="mono" id="config-sync-meta">Loading live config…</span>
+            <span class="mono" id="config-sync-meta">Loading published config…</span>
             <button class="btn btn-ghost btn-sm" id="btn-copy-config" type="button">Copy JSON</button>
             <button class="btn btn-ghost btn-sm" id="btn-reload-config" type="button">↻ Reload</button>
           </div>
         </div>
 
+        <noscript><p><a href="./data/config-example.json">Read the sanitized configuration JSON</a>.</p></noscript>
         <div class="config-shell">
           <div class="config-toolbar">
-            <div class="filter-group" id="config-tabs" role="tablist" aria-label="Config section">
+            <div class="filter-group" id="config-tabs" role="group" aria-label="Config section">
               <button class="chip active" data-cfg-tab="hooks" type="button">Hooks</button>
               <button class="chip" data-cfg-tab="reactions" type="button">Reactions</button>
               <button class="chip" data-cfg-tab="guide" type="button">Project Guide</button>
@@ -404,41 +454,31 @@
       </div>
     </section>
 
-    <section class="section" id="automation">
+    <section class="section" id="companions">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <span class="section-kicker">Supervised Execution · haligward-sanctuary</span>
-            <h2>Autonomous session hosting with GoalChains, Auto-Unstuck &amp; TLS 1.3</h2>
-            <p class="section-desc">
-              <code>haligward-sanctuary</code> wraps any Pantheon runtime driver in a resilient supervisor with hot-reloadable
-              unstuck rules, quiescence detection, live headless/interactive mode switching, and 3-tier access control.
-            </p>
-          </div>
+        <div class="section-head"><div>
+          <span class="section-kicker">Companion ecosystem · separate contracts</span>
+          <h2>Compute contention, team discovery, and identity need their own state.</h2>
+          <p class="section-desc">These services address adjacent concerns. Their contracts do not expand Pantheon's launch responsibility or turn a declared team directory into live process state.</p>
+        </div></div>
+        <div class="companion-strip">
+          <article class="feature-card"><span class="badge badge-amber">Resource coordination</span>
+            <h3><a href="https://github.com/relux-works/haligward-lease" target="_blank" rel="noopener noreferrer">Haligward Lease ↗</a></h3>
+            <p>SQLite-backed durable hardware/compute slot leasing across machines: FIFO queues, monotonic hard deadlines, fencing tokens, renewal, and force-eviction.</p>
+            <p class="boundary">Unix socket plus optional mTLS HTTP/JSON API; <code>admin</code>, <code>consumer</code>, and <code>watcher</code> RBAC governs access.</p>
+          </article>
+          <article class="feature-card"><span class="badge badge-cyan">Desired topology</span>
+            <h3><a href="https://github.com/relux-works/haligward-pulse" target="_blank" rel="noopener noreferrer">Haligward Pulse ↗</a></h3>
+            <p>A federated org/project/agent directory with statically validated v3–v5 product cards and read-only <code>environment</code>, <code>hierarchy</code>, <code>routes</code>, <code>discovery</code>, and <code>governance</code> views.</p>
+            <p class="boundary">Pulse describes desired team topology. Pulse does not launch processes or claim live state.</p>
+          </article>
+          <article class="feature-card"><span class="badge badge-violet">Identity and invites</span>
+            <h3><a href="https://github.com/relux-works/seallink-sso" target="_blank" rel="noopener noreferrer">SealLink SSO ↗</a></h3>
+            <p>Decentralized identity and single-use asymmetrically signed <code>seallink-invite/1</code> invites. Challenge–response supports <code>bip340</code>, <code>ed25519</code>, and <code>p256</code> with a replay-safe nonce journal.</p>
+            <p class="boundary">A swappable <code>IdentityResolver</code> keeps the identity contract independent of a central IdP.</p>
+          </article>
         </div>
-
-        <div class="flow-grid">
-          <div class="flow-step">
-            <span class="flow-num mono">01 · ISOLATE</span>
-            <h4>Pantheon ManagedHome</h4>
-            <p>Materialize role context, skills, and MCP servers into an isolated environment directory with SHA-256 drift locks.</p>
-          </div>
-          <div class="flow-step">
-            <span class="flow-num mono">02 · SUPERVISE</span>
-            <h4>Auto-Unstuck Engine</h4>
-            <p>Detect stalled turns, transient stream drops, or permission prompts and apply hot-reloadable recovery actions.</p>
-          </div>
-          <div class="flow-step">
-            <span class="flow-num mono">03 · PROGRESS</span>
-            <h4>Quiescence GoalChains</h4>
-            <p>Advance multi-stage autonomous goals only after true driver quiescence, preventing premature prompt injection.</p>
-          </div>
-          <div class="flow-step">
-            <span class="flow-num mono">04 · SECURE</span>
-            <h4>3-Mode Access Control</h4>
-            <p>Operate in <code>locked</code>, <code>local</code>, or <code>remote</code> mode with TLS 1.3 and SSH <code>authorized_keys</code> Ed25519 key pinning.</p>
-          </div>
-        </div>
+        <p class="closing-action">Inspect the current machine before selecting a runtime: <code>haligward runtime guide</code>. Choose the terminal backend and access mode explicitly when hosting a session.</p>
       </div>
     </section>
   </main>
@@ -448,12 +488,15 @@
       <div>
         <span class="brand-name">haligward</span>
         <span class="footer-sep">·</span>
-        <span class="text-muted">Built &amp; dogfooded by relux-works</span>
+        <span class="text-muted">Profiles · runtimes · supervised sessions</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/relux-works/haligward" target="_blank" rel="noopener noreferrer">haligward</a>
         <a href="https://github.com/relux-works/haligward-pantheon" target="_blank" rel="noopener noreferrer">pantheon</a>
         <a href="https://github.com/relux-works/haligward-sanctuary" target="_blank" rel="noopener noreferrer">sanctuary</a>
+        <a href="https://github.com/relux-works/haligward-lease" target="_blank" rel="noopener noreferrer">lease</a>
+        <a href="https://github.com/relux-works/haligward-pulse" target="_blank" rel="noopener noreferrer">pulse</a>
+        <a href="https://github.com/relux-works/seallink-sso" target="_blank" rel="noopener noreferrer">seallink-sso</a>
         <a href="https://github.com/relux-works/agentic-profiles" target="_blank" rel="noopener noreferrer">profiles</a>
         <a href="https://github.com/relux-works/haligward-landing" target="_blank" rel="noopener noreferrer">landing</a>
       </div>
@@ -461,5 +504,6 @@
   </footer>
 
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./haligward.js"></script>
 </body>
 </html>
