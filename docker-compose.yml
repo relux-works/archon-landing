@@ -4,6 +4,4 @@ services:
     container_name: haligward-landing
     ports:
       - "127.0.0.1:8091:80"
-    volumes:
-      - ./site:/usr/share/nginx/html:ro
     restart: unless-stopped

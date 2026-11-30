@@ -20,4 +20,4 @@ Public landing page for **[Haligward](https://github.com/relux-works/haligward)*
 - `site/haligward.css` and `site/haligward.js` contain landing-specific layout and the progressive native PTY / tmux comparison. They are not synchronized toolkit assets. Check the module with `node --check site/haligward.js`.
 - `site/index.html` loads `./webkit/webkit.css` before `./styles.css`, followed by `./haligward.css`; it loads `./app.js` and `./haligward.js` as ES modules.
 - `go.mod` resolves `github.com/relux-works/relux-ui-webkit` from the sibling checkout `../relux-ui-webkit`.
-- `make docker-up` serves `./site` read-only at `http://127.0.0.1:8091` through a bind mount (`./site:/usr/share/nginx/html:ro`). On Colima the repository path must be listed under `mounts` in the VM profile (`~/.colima/<profile>/colima.yaml`); otherwise the container sees an empty directory and `/` returns 403.
+- `make docker-up` builds the self-contained nginx image with `./site` baked in and serves it at `http://127.0.0.1:8091` (no Colima VM host-mount configuration required; re-run `make docker-up` after updating `./site`).
